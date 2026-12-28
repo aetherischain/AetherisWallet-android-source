@@ -58,6 +58,10 @@ public class BRAnimator {
     public static boolean supportIsShowing;
 
     public static void showBreadSignal(Activity activity, String title, String iconDescription, int drawableId, BROnSignalCompletion completion) {
+        if (activity == null || activity.isFinishing() || activity.isDestroyed() || activity.getFragmentManager().isStateSaved()) {
+            if (completion != null) completion.onComplete();
+            return;
+        }
         fragmentSignal = new FragmentSignal();
         Bundle bundle = new Bundle();
         bundle.putString(FragmentSignal.TITLE, title);
@@ -69,8 +73,7 @@ public class BRAnimator {
         transaction.setCustomAnimations(R.animator.from_bottom, R.animator.to_bottom, R.animator.from_bottom, R.animator.to_bottom);
         transaction.add(android.R.id.content, fragmentSignal, fragmentSignal.getClass().getName());
         transaction.addToBackStack(null);
-        if (!activity.isDestroyed())
-            transaction.commit();
+        transaction.commit();
     }
 
 
@@ -337,7 +340,11 @@ public class BRAnimator {
         Intent intent = new Intent(from, toStart);
         intent.addFlags(Intent.FLAG_ACTIVITY_CLEAR_TASK);
         from.startActivity(intent);
-        from.overridePendingTransition(R.anim.fade_up, R.anim.fade_down);
+        if (from instanceof com.breadwallet.presenter.activities.intro.IntroActivity) {
+            from.overridePendingTransition(0, 0);
+        } else {
+            from.overridePendingTransition(R.anim.fade_up, R.anim.fade_down);
+        }
         if (!from.isDestroyed()) {
             from.finish();
         }

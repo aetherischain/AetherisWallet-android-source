@@ -17,7 +17,7 @@
         android:paddingStart="60dp"
         android:textAlignment="center"
         android:paddingBottom="20dp"
-        android:text="Are you sure you want to change the language to English?" />
+        android:text="@string/Settings.ChangeLanguage.alertMessage" />
 
     <View
         android:layout_width="match_parent"
@@ -39,7 +39,7 @@
             android:fontFamily="@font/barlowsemicondensed_regular"
             android:background="@drawable/button_intro_left"
             android:clickable="true"
-            android:text="Yes" />
+            android:text="@string/Button.yes" />
 
         <View
             android:layout_width="1dp"
@@ -55,6 +55,6 @@
             android:textColor="@color/red"
             android:clickable="true"
             android:background="@drawable/button_intro_right"
-            android:text="Cancel" />
+            android:text="@string/Button.cancel" />
     </LinearLayout>
 </LinearLayout>

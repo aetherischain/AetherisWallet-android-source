@@ -26,6 +26,7 @@ import java.util.Locale;
 import java.util.Set;
 import java.util.Timer;
 import java.util.TimerTask;
+import java.util.concurrent.atomic.AtomicBoolean;
 import okhttp3.Request;
 import okhttp3.Response;
 import org.json.JSONArray;
@@ -41,6 +42,7 @@ public class BRApiManager {
     private TimerTask timerTask;
 
     private Handler handler;
+    private final AtomicBoolean isFetchingCurrencies = new AtomicBoolean(false);
 
     private BRApiManager() {
         handler = new Handler();
@@ -53,14 +55,15 @@ public class BRApiManager {
         return instance;
     }
 
-    private Set<CurrencyEntity> getCurrencies(Activity context) {
+    private Set<CurrencyEntity> getCurrencies(Context context) {
         Set<CurrencyEntity> set = new LinkedHashSet<>();
+        if (context == null) return set;
         try {
             JSONArray arr = fetchRates(context);
-            
+
             // Try to get AETH price from QuTrade
             double aethUsdPrice = fetchAethPriceFromQuTrade(context);
-            
+
             FeeManager.updateFeePerKb(context);
             
             if (arr != null) {
@@ -134,48 +137,47 @@ public class BRApiManager {
     }
 
     private void initializeTimerTask(final Context context) {
+        final Context appContext = context.getApplicationContext();
         timerTask = new TimerTask() {
             public void run() {
-                //use a handler to run a toast that shows the current timestamp
-                handler.post(
-                    new Runnable() {
-                        public void run() {
-                            BRExecutor.getInstance()
-                                .forLightWeightBackgroundTasks()
-                                .execute(
-                                    new Runnable() {
-                                        @Override
-                                        public void run() {
-                                            Set<CurrencyEntity> tmp =
-                                                getCurrencies(
-                                                    (Activity) context
-                                                );
-                                            CurrencyDataSource.getInstance(
-                                                context
-                                            ).putCurrencies(tmp);
-                                        }
+                if (!isFetchingCurrencies.compareAndSet(false, true)) {
+                    return;
+                }
+                BRExecutor.getInstance()
+                    .forLightWeightBackgroundTasks()
+                    .execute(
+                        new Runnable() {
+                            @Override
+                            public void run() {
+                                try {
+                                    Set<CurrencyEntity> tmp = getCurrencies(appContext);
+                                    if (!tmp.isEmpty()) {
+                                        CurrencyDataSource.getInstance(
+                                            appContext
+                                        ).putCurrencies(tmp);
                                     }
-                                );
+                                } finally {
+                                    isFetchingCurrencies.set(false);
+                                }
+                            }
                         }
-                    }
-                );
+                    );
             }
         };
     }
 
-    public void startTimer(Context context) {
-        //set a new Timer
-        if (timer != null) return;
+    public synchronized void startTimer(Context context) {
+        if (context == null || timer != null) return;
         timer = new Timer();
 
         //initialize the TimerTask's job
         initializeTimerTask(context);
 
-        //schedule the timer, after the first 0ms the TimerTask will run every 60000ms
-        timer.schedule(timerTask, 0, 4000);
+        // Refresh currencies/rates every 60 seconds instead of tight 4-second polling
+        timer.schedule(timerTask, 0, 60000);
     }
 
-    public void stopTimerTask() {
+    public synchronized void stopTimerTask() {
         //stop the timer, if it's not already null
         if (timer != null) {
             timer.cancel();
@@ -183,27 +185,31 @@ public class BRApiManager {
         }
     }
 
-    public static JSONArray fetchRates(Activity activity) {
+    public static JSONArray fetchRates(Context activity) {
         String jsonString = createGETRequestURL(
             activity,
             LW_API_HOST + "/api/v1/rates"
         );
         JSONArray jsonArray = null;
-        if (jsonString == null) return null;
-        try {
-            String trimmedJson = jsonString.trim();
-            if (trimmedJson.startsWith("[")) {
-                jsonArray = new JSONArray(trimmedJson);
-            } else {
-                Timber.d("timber: fetchRates: Unexpected response: %s", jsonString);
+        if (jsonString != null) {
+            try {
+                String trimmedJson = jsonString.trim();
+                if (trimmedJson.startsWith("[")) {
+                    jsonArray = new JSONArray(trimmedJson);
+                } else {
+                    Timber.d("timber: fetchRates: non-JSON response ignored");
+                }
+            } catch (JSONException ex) {
+                Timber.e(ex);
             }
-        } catch (JSONException ex) {
-            Timber.e(ex);
         }
-        return jsonArray == null ? backupFetchRates(activity) : jsonArray;
+        if (jsonArray == null && !LW_API_HOST.equalsIgnoreCase(LW_BACKUP_API_HOST)) {
+            return backupFetchRates(activity);
+        }
+        return jsonArray;
     }
 
-    public static JSONArray backupFetchRates(Activity activity) {
+    public static JSONArray backupFetchRates(Context activity) {
         String jsonString = createGETRequestURL(
             activity,
             LW_BACKUP_API_HOST + "/api/v1/rates"
@@ -216,7 +222,7 @@ public class BRApiManager {
             if (trimmedJson.startsWith("[")) {
                 jsonArray = new JSONArray(trimmedJson);
             } else {
-                Timber.d("timber: backupFetchRates: Unexpected response: %s", jsonString);
+                Timber.d("timber: backupFetchRates: non-JSON response ignored");
             }
         } catch (JSONException e) {
             Timber.e(e);

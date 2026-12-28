@@ -41,6 +41,8 @@ public class PostAuth {
     private String phraseForKeyStore;
     public TransactionItem transactionItem;
     private PaymentRequestWrapper paymentRequest;
+    private Runnable stakeUnstakeTask;
+    private Runnable stakeUnstakeCancelTask;
     public static boolean isStuckWithAuthLoop;
 
     private static PostAuth instance;
@@ -53,6 +55,35 @@ public class PostAuth {
             instance = new PostAuth();
         }
         return instance;
+    }
+
+    public synchronized void setStakeUnstakeTasks(Runnable onSuccess, Runnable onCancel) {
+        this.stakeUnstakeTask = onSuccess;
+        this.stakeUnstakeCancelTask = onCancel;
+    }
+
+    public void onStakeUnstakeAuth(Activity app, boolean authAsked) {
+        Runnable task;
+        synchronized (this) {
+            task = this.stakeUnstakeTask;
+            this.stakeUnstakeTask = null;
+            this.stakeUnstakeCancelTask = null;
+        }
+        if (task != null) {
+            BRExecutor.getInstance().forLightWeightBackgroundTasks().execute(task);
+        }
+    }
+
+    public void onStakeUnstakeCancel() {
+        Runnable cancelTask;
+        synchronized (this) {
+            this.stakeUnstakeTask = null;
+            cancelTask = this.stakeUnstakeCancelTask;
+            this.stakeUnstakeCancelTask = null;
+        }
+        if (cancelTask != null) {
+            BRExecutor.getInstance().forMainThreadTasks().execute(cancelTask);
+        }
     }
 
     public void onCreateWalletAuth(Activity app, boolean authAsked) {

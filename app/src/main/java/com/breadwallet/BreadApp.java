@@ -7,6 +7,7 @@ import android.content.res.Resources;
 import androidx.annotation.NonNull;
 import com.breadwallet.presenter.activities.util.BRActivity;
 import com.breadwallet.tools.listeners.SyncReceiver;
+import com.breadwallet.tools.manager.ErrorReporter;
 import com.breadwallet.tools.util.BRConstants;
 import com.breadwallet.tools.util.LocaleHelper;
 import com.breadwallet.tools.util.Utils;
@@ -22,7 +23,7 @@ import timber.log.Timber;
 public class BreadApp extends Application {
 
     public static int DISPLAY_HEIGHT_PX;
-    public static String HOST = "aetherischain.net";
+    public static String HOST = "aetherischain.go.ro";
     private static List<OnAppBackgrounded> listeners;
     private static Timer isBackgroundChecker;
     public static AtomicInteger activityCounter = new AtomicInteger();
@@ -32,10 +33,11 @@ public class BreadApp extends Application {
     @Override
     public void onCreate() {
         super.onCreate();
+        LocaleHelper.Companion.getInstance().applyToResources(this);
 
         if (BuildConfig.DEBUG) Timber.plant(new Timber.DebugTree());
-
-        if (BuildConfig.DEBUG) Timber.plant(new Timber.DebugTree());
+        ErrorReporter.install(this);
+        ErrorReporter.flushPending(this);
         DISPLAY_HEIGHT_PX = Resources.getSystem()
             .getDisplayMetrics()
             .heightPixels;

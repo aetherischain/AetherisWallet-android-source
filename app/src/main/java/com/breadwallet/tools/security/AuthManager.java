@@ -6,9 +6,11 @@ import android.content.Context;
 import android.content.DialogInterface;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 
 import androidx.fragment.app.FragmentActivity;
+import androidx.fragment.app.FragmentManager;
 import androidx.fragment.app.FragmentTransaction;
 
 import com.breadwallet.R;
@@ -20,6 +22,7 @@ import com.breadwallet.presenter.fragments.FragmentPin;
 import com.breadwallet.presenter.interfaces.BRAuthCompletion;
 import com.breadwallet.tools.animation.BRDialog;
 import com.breadwallet.tools.manager.BRSharedPrefs;
+import com.breadwallet.tools.manager.ErrorReporter;
 import com.breadwallet.tools.threads.BRExecutor;
 import com.breadwallet.tools.util.Utils;
 import com.breadwallet.wallet.BRWalletManager;
@@ -45,21 +48,26 @@ public class AuthManager {
     public boolean checkAuth(CharSequence passSequence, Context context) {
         Timber.d("timber: checkAuth: ");
         String tempPass = passSequence.toString();
+        String pass = BRKeyStore.getPinCode(context);
+        boolean match = pass != null && tempPass.equals(pass);
+        if (match) {
+            previousTry = "";
+            BRKeyStore.putFailCount(0, context);
+            BRKeyStore.putFailTimeStamp(0, context);
+            return true;
+        }
+
         if (!previousTry.equals(tempPass)) {
             int failCount = BRKeyStore.getFailCount(context);
             BRKeyStore.putFailCount(failCount + 1, context);
         }
         previousTry = tempPass;
 
-        String pass = BRKeyStore.getPinCode(context);
-        boolean match = pass != null && tempPass.equals(pass);
-        if (!match) {
-            if (BRKeyStore.getFailCount(context) >= 3) {
-                setWalletDisabled((Activity) context);
-            }
+        if (BRKeyStore.getFailCount(context) >= 3) {
+            setWalletDisabled((Activity) context);
         }
 
-        return match;
+        return false;
     }
 
     //when pin auth success
@@ -140,29 +148,33 @@ public class AuthManager {
     }
 
     public void updateDots(Context context, int pinLimit, String pin, View dot1, View dot2, View dot3, View dot4, View dot5, View dot6, int emptyPinRes, final OnPinSuccess onPinSuccess) {
+        updateDots(context, pinLimit, pin, dot1, dot2, dot3, dot4, dot5, dot6, emptyPinRes, R.drawable.ic_pin_dot_black, onPinSuccess);
+    }
+
+    public void updateDots(Context context, int pinLimit, String pin, View dot1, View dot2, View dot3, View dot4, View dot5, View dot6, int emptyPinRes, int filledPinRes, final OnPinSuccess onPinSuccess) {
         if (dot1 == null || context == null) return;
         int selectedDots = pin.length();
 
         if (pinLimit == 6) {
             dot6.setVisibility(View.VISIBLE);
             dot1.setVisibility(View.VISIBLE);
-            dot1.setBackground(context.getDrawable(selectedDots <= 0 ? emptyPinRes : R.drawable.ic_pin_dot_black));
+            dot1.setBackground(context.getDrawable(selectedDots <= 0 ? emptyPinRes : filledPinRes));
             selectedDots--;
         } else {
             dot6.setVisibility(View.GONE);
             dot1.setVisibility(View.GONE);
         }
 
-        dot2.setBackground(context.getDrawable(selectedDots <= 0 ? emptyPinRes : R.drawable.ic_pin_dot_black));
+        dot2.setBackground(context.getDrawable(selectedDots <= 0 ? emptyPinRes : filledPinRes));
         selectedDots--;
-        dot3.setBackground(context.getDrawable(selectedDots <= 0 ? emptyPinRes : R.drawable.ic_pin_dot_black));
+        dot3.setBackground(context.getDrawable(selectedDots <= 0 ? emptyPinRes : filledPinRes));
         selectedDots--;
-        dot4.setBackground(context.getDrawable(selectedDots <= 0 ? emptyPinRes : R.drawable.ic_pin_dot_black));
+        dot4.setBackground(context.getDrawable(selectedDots <= 0 ? emptyPinRes : filledPinRes));
         selectedDots--;
-        dot5.setBackground(context.getDrawable(selectedDots <= 0 ? emptyPinRes : R.drawable.ic_pin_dot_black));
+        dot5.setBackground(context.getDrawable(selectedDots <= 0 ? emptyPinRes : filledPinRes));
         if (pinLimit == 6) {
             selectedDots--;
-            dot6.setBackground(context.getDrawable(selectedDots <= 0 ? emptyPinRes : R.drawable.ic_pin_dot_black));
+            dot6.setBackground(context.getDrawable(selectedDots <= 0 ? emptyPinRes : filledPinRes));
         }
 
         if (pin.length() == pinLimit) {
@@ -178,6 +190,10 @@ public class AuthManager {
     public void authPrompt(final Context context, String title, String message, boolean forcePin, boolean forceFingerprint, BRAuthCompletion completion) {
         if (context == null || !(context instanceof Activity)) {
             Timber.i("timber: authPrompt: context is null or not Activity: %s", context);
+            return;
+        }
+        if (Looper.myLooper() != Looper.getMainLooper()) {
+            new Handler(Looper.getMainLooper()).post(() -> authPrompt(context, title, message, forcePin, forceFingerprint, completion));
             return;
         }
         KeyguardManager keyguardManager = (KeyguardManager) context.getSystemService(Activity.KEYGUARD_SERVICE);
@@ -205,6 +221,13 @@ public class AuthManager {
         FragmentPin breadPin;
 
         if (keyguardManager.isKeyguardSecure()) {
+            FragmentManager fm = app.getSupportFragmentManager();
+            if (app.isDestroyed() || app.isFinishing() || fm.isStateSaved()) {
+                Timber.w("timber: authPrompt skipped: activity destroyed/finishing/stateSaved");
+                ErrorReporter.reportTyped(app, "auth_error", "AuthManager.authPrompt", "Skipped authPrompt after onSaveInstanceState in " + app.getClass().getSimpleName(), null);
+                if (completion != null) completion.onCancel();
+                return;
+            }
             if (useFingerPrint) {
                 fingerprintFragment = new FragmentFingerprint();
                 Bundle args = new Bundle();
@@ -212,12 +235,11 @@ public class AuthManager {
                 args.putString("message", message);
                 fingerprintFragment.setArguments(args);
                 fingerprintFragment.setCompletion(completion);
-                androidx.fragment.app.FragmentTransaction transaction = app.getSupportFragmentManager().beginTransaction();
+                androidx.fragment.app.FragmentTransaction transaction = fm.beginTransaction();
                 transaction.setCustomAnimations(0, 0, 0, R.animator.plain_300);
                 transaction.add(android.R.id.content, fingerprintFragment, FragmentFingerprint.class.getName());
-                transaction.addToBackStack(null);
-                if (!app.isDestroyed() && !app.isFinishing())
-                    transaction.commit();
+                transaction.addToBackStack(FragmentFingerprint.class.getName());
+                transaction.commit();
             } else {
                 breadPin = new FragmentPin();
                 Bundle args = new Bundle();
@@ -225,13 +247,11 @@ public class AuthManager {
                 args.putString("message", message);
                 breadPin.setArguments(args);
                 breadPin.setCompletion(completion);
-                FragmentTransaction transaction = app.getSupportFragmentManager().beginTransaction();
+                FragmentTransaction transaction = fm.beginTransaction();
                 transaction.setCustomAnimations(0, 0, 0, R.animator.plain_300);
-                transaction.add(android.R.id.content, breadPin, breadPin.getClass().getName());
-                transaction.addToBackStack(null);
-                if (!app.isDestroyed() && !app.isFinishing()) {
-                    transaction.commit();
-                }
+                transaction.add(android.R.id.content, breadPin, FragmentPin.class.getName());
+                transaction.addToBackStack(FragmentPin.class.getName());
+                transaction.commit();
             }
         } else {
             BRDialog.showCustomDialog(app,

@@ -14,6 +14,7 @@ import com.breadwallet.R;
 import com.breadwallet.presenter.activities.util.ActivityUTILS;
 import com.breadwallet.presenter.activities.util.BRActivity;
 import com.breadwallet.tools.animation.BRAnimator;
+import com.breadwallet.tools.manager.GitHubUpdateManager;
 import com.breadwallet.tools.util.BRConstants;
 
 import java.util.Locale;
@@ -53,16 +54,17 @@ public class AboutActivity extends BRActivity {
         instagramShare = (ImageView) findViewById(R.id.instagram_share_button);
         twitterShare = (ImageView) findViewById(R.id.twitter_share_button);
         blogShare = (ImageView) findViewById(R.id.blog_share_button);
-        versionText.setText(BRConstants.APP_VERSION_NAME_CODE);
-
-        versionText.setText(BRConstants.APP_VERSION_NAME_CODE);
+        versionText.setText(getString(R.string.About_footer, BRConstants.APP_VERSION_NAME_CODE));
+        if (GitHubUpdateManager.isEnabledForDevice(this)) {
+            versionText.setOnClickListener(v -> GitHubUpdateManager.checkManually(AboutActivity.this));
+        }
 
         instagramShare.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
                 Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(BRConstants.INSTAGRAM_LINK));
                 startActivity(browserIntent);
-                app.overridePendingTransition(R.anim.enter_from_bottom, R.anim.empty_300);
+                AboutActivity.this.overridePendingTransition(R.anim.enter_from_bottom, R.anim.empty_300);
             }
         });
 
@@ -71,7 +73,7 @@ public class AboutActivity extends BRActivity {
             public void onClick(View v) {
                 Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(BRConstants.TWITTER_LINK));
                 startActivity(browserIntent);
-                app.overridePendingTransition(R.anim.enter_from_bottom, R.anim.empty_300);
+                AboutActivity.this.overridePendingTransition(R.anim.enter_from_bottom, R.anim.empty_300);
             }
         });
         blogShare.setOnClickListener(new View.OnClickListener() {
@@ -79,7 +81,7 @@ public class AboutActivity extends BRActivity {
             public void onClick(View v) {
                 Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(BRConstants.WEB_LINK));
                 startActivity(browserIntent);
-                app.overridePendingTransition(R.anim.enter_from_bottom, R.anim.empty_300);
+                AboutActivity.this.overridePendingTransition(R.anim.enter_from_bottom, R.anim.empty_300);
             }
         });
         policyText.setOnClickListener(new View.OnClickListener() {
@@ -87,7 +89,7 @@ public class AboutActivity extends BRActivity {
             public void onClick(View v) {
                 Intent browserIntent = new Intent(Intent.ACTION_VIEW, Uri.parse(BRConstants.TOS_LINK));
                 startActivity(browserIntent);
-                app.overridePendingTransition(R.anim.enter_from_bottom, R.anim.empty_300);
+                AboutActivity.this.overridePendingTransition(R.anim.enter_from_bottom, R.anim.empty_300);
             }
         });
 

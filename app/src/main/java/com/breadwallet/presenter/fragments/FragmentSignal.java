@@ -65,8 +65,10 @@ public class FragmentSignal extends Fragment {
             @Override
             public void run() {
                 try {
-                    if (getActivity() != null)
-                        getActivity().getFragmentManager().popBackStack();
+                    android.app.Activity act = getActivity();
+                    if (act != null && !act.isFinishing() && !act.isDestroyed() && !act.getFragmentManager().isStateSaved()) {
+                        act.getFragmentManager().popBackStack();
+                    }
                 } catch (Exception ignored) {
 
                 }

@@ -497,9 +497,17 @@ public class BRWalletManager {
                                             new BROnSignalCompletion() {
                                                 @Override
                                                 public void onComplete() {
-                                                    if (
-                                                        !((Activity) app).isDestroyed()
-                                                    ) ((Activity) app).onBackPressed();
+                                                    if (app instanceof androidx.fragment.app.FragmentActivity) {
+                                                        androidx.fragment.app.FragmentActivity fa = (androidx.fragment.app.FragmentActivity) app;
+                                                        if (
+                                                            !fa.isFinishing() &&
+                                                            !fa.isDestroyed() &&
+                                                            !fa.getSupportFragmentManager().isStateSaved() &&
+                                                            fa.getSupportFragmentManager().getBackStackEntryCount() > 0
+                                                        ) {
+                                                            fa.getSupportFragmentManager().popBackStack();
+                                                        }
+                                                    }
                                                 }
                                             }
                                         );
@@ -906,6 +914,11 @@ public class BRWalletManager {
         String ownerAddress,
         String stakerAddress,
         long amount
+    );
+
+    public native byte[] signMessageWithFirstKey(
+        byte[] phrase,
+        String message
     );
 
     // returns the given amount (amount is in satoshis) in local currency units (i.e. pennies, pence)

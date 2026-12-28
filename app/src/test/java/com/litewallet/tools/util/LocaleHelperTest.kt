@@ -68,13 +68,14 @@ class LocaleHelperTest {
     fun `check all language codes`() {
         Language.entries
             .also { languages ->
-                assertEquals(15, languages.size)
+                assertEquals(17, languages.size)
             }
             .map { it.code }
             .also { langCodes ->
                 assertEquals(
                     listOf(
                         "en",
+                        "ro",
                         "de",
                         "es",
                         "fr",
@@ -88,7 +89,8 @@ class LocaleHelperTest {
                         "ja",
                         "zh-CN",
                         "zh-TW",
-                        "ar"
+                        "ar",
+                        "pl"
                     ),
                     langCodes
                 )

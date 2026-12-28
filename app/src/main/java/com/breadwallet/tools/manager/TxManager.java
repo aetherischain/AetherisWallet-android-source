@@ -110,9 +110,8 @@ public class TxManager {
 
     void showPrompt(Activity app, PromptManager.PromptItem item) {
         crashIfNotMain();
-        // Disable all prompts - using fragment layout deprecation warning instead
+        // Prompts are intentionally disabled in the home feed; avoid redundant list reloads here.
         currentPrompt = null;
-        updateCard(app);
     }
 
     void hidePrompt(final Activity app, final PromptManager.PromptItem item) {
@@ -139,6 +138,10 @@ public class TxManager {
 
     @WorkerThread
     public synchronized void updateTxList(final Context app) {
+        if (!(app instanceof Activity)) return;
+        final Activity activity = (Activity) app;
+        if (activity.isFinishing() || activity.isDestroyed()) return;
+
         long start = System.currentTimeMillis();
         final TxItem[] arr = BRWalletManager.getInstance().getTransactions();
         final List<TxItem> items = arr == null ? null : new LinkedList<>(Arrays.asList(arr));
@@ -147,11 +150,14 @@ public class TxManager {
         if (took > 500)
             Timber.d("timber: updateTxList: took: %s", took);
         if (adapter != null) {
-            ((Activity) app).runOnUiThread(new Runnable() {
+            activity.runOnUiThread(new Runnable() {
                 @Override
                 public void run() {
+                    if (activity.isFinishing() || activity.isDestroyed() || txList == null) return;
                     adapter.setItems(items);
-                    txList.setAdapter(adapter);
+                    if (txList.getAdapter() != adapter) {
+                        txList.setAdapter(adapter);
+                    }
                     adapter.notifyDataSetChanged();
                     Timber.d("timber: updateTxList: %s", currentPrompt);
                 }

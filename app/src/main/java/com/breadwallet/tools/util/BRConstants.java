@@ -43,6 +43,9 @@ public class BRConstants {
     public static final int PUT_PHRASE_RECOVERY_WALLET_REQUEST_CODE = 115;
     public static final int PAYMENT_PROTOCOL_REQUEST_CODE = 116;
     public static final int PROVE_PHRASE_REQUEST = 119;
+    public static final int STAKE_UNSTAKE_REQUEST_CODE = 120;
+
+    public static final String STAKING_API_BASE = "https://aetherischain.go.ro/staking-api";
 
     /**
      * Request codes for taking pictures
@@ -107,16 +110,18 @@ public class BRConstants {
     /**
      * API Hosts
      */
-    public static final String LW_API_HOST = "http://aetherischain.net";
+    public static final String LW_API_HOST = "https://aetherischain.go.ro";
     public static final String LW_BACKUP_API_HOST =
-        "http://aetherischain.net";
+        "https://aetherischain.go.ro";
 
     public static final String QUTRADE_API_URL = "https://qutrade.io/api/v1/market_data/?pair=aeth_usdt";
 
+    public static final String BLOCK_EXPLORER_HOME_URL = "https://aetherischain.go.ro/";
+
     public static final String BLOCK_EXPLORER_BASE_URL =
         BuildConfig.AETHERIS_TESTNET
-            ? "http://aetherischain.net/tx/"
-            : "http://aetherischain.net/tx/";
+            ? "https://aetherischain.go.ro/tx/"
+            : "https://aetherischain.go.ro/tx/";
 
     public @interface Event {
     }

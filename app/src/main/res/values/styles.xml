@@ -17,6 +17,15 @@
         <item name="android:buttonStyle">@style/RobotoButtonStyle</item>
     </style>
 
+    <style name="CosmicLaunchTheme" parent="AppTheme">
+        <item name="windowNoTitle">true</item>
+        <item name="windowActionBar">false</item>
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:windowBackground">@color/cosmic_bg_top</item>
+        <item name="android:statusBarColor">@color/cosmic_bg_top</item>
+        <item name="android:navigationBarColor">@color/cosmic_bg_top</item>
+    </style>
+
     <style name="ToolbarTheme" parent="Theme.AppCompat.Light.NoActionBar">
         <!-- Customize color of navigation drawer icon and back arrow -->
         <item name="colorControlNormal">@color/white</item>
@@ -73,7 +82,7 @@
 
     <style name="BottomNavTheme" parent="Widget.MaterialComponents.BottomNavigationView">
         <item name="colorPrimary">@color/white</item>
-        <item name="colorOnSurface">@color/blue_grey</item>
+        <item name="colorOnSurface">@color/cosmic_nav_unselected</item>
         <item name="android:textAllCaps">true</item>
         <item name="android:textSize">12sp</item>
         <item name="fontFamily">@font/barlowsemicondensed_medium</item>

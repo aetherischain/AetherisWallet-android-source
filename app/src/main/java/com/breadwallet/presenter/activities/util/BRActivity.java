@@ -32,7 +32,8 @@ public class BRActivity extends FragmentActivity {
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
-        LocaleHelper.Companion.getInstance().setLocale(this);
+        LocaleHelper.Companion.getInstance().applyToResources(this);
+        LocaleHelper.Companion.getInstance().applyToResources(getApplicationContext());
         super.onCreate(savedInstanceState);
     }
 
@@ -100,6 +101,13 @@ public class BRActivity extends FragmentActivity {
             case BRConstants.PROVE_PHRASE_REQUEST:
                 if (resultCode == RESULT_OK) {
                     PostAuth.getInstance().onPhraseProveAuth(this, true);
+                }
+                break;
+            case BRConstants.STAKE_UNSTAKE_REQUEST_CODE:
+                if (resultCode == RESULT_OK) {
+                    PostAuth.getInstance().onStakeUnstakeAuth(this, true);
+                } else {
+                    PostAuth.getInstance().onStakeUnstakeCancel();
                 }
                 break;
             case BRConstants.PUT_PHRASE_RECOVERY_WALLET_REQUEST_CODE:

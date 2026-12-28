@@ -2,9 +2,8 @@ package com.breadwallet.tools.util
 
 import android.content.Context
 import android.content.SharedPreferences
+import android.content.res.Configuration
 import android.os.Build
-import androidx.appcompat.app.AppCompatDelegate
-import androidx.core.os.LocaleListCompat
 import androidx.preference.PreferenceManager
 import com.breadwallet.entities.Language
 import java.util.*
@@ -28,16 +27,32 @@ class LocaleHelper private constructor() {
         }
     }
 
+    @Suppress("deprecation")
+    fun applyToResources(context: Context) {
+        val locale = getLocale(currentLocale)
+        Locale.setDefault(locale)
+        val res = context.resources
+        val config = Configuration(res.configuration)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1) {
+            config.setLocale(locale)
+            config.setLayoutDirection(locale)
+        } else {
+            config.locale = locale
+        }
+        res.updateConfiguration(config, res.displayMetrics)
+    }
+
     private fun updateLocale(
         context: Context,
         language: Language,
     ): Context {
         val locale = getLocale(language)
         Locale.setDefault(locale)
-        val config = context.resources.configuration
+        val config = Configuration(context.resources.configuration)
         config.setLocale(locale)
-        val localeList = LocaleListCompat.forLanguageTags(language.code)
-        AppCompatDelegate.setApplicationLocales(localeList)
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.JELLY_BEAN_MR1) {
+            config.setLayoutDirection(locale)
+        }
         return context.createConfigurationContext(config)
     }
 
@@ -49,7 +64,7 @@ class LocaleHelper private constructor() {
         val locale = getLocale(language)
         Locale.setDefault(locale)
         val res = context.resources
-        val config = res.configuration
+        val config = Configuration(res.configuration)
         config.locale = locale
         res.updateConfiguration(config, res.displayMetrics)
         return context
@@ -63,7 +78,19 @@ class LocaleHelper private constructor() {
         sharedPreferences.edit()
             .putString(LANGUAGE_PREF_KEY, language.code)
             .apply()
+        Locale.setDefault(getLocale(language))
         return true
+    }
+
+    fun getLocalizedContext(context: Context, language: Language): Context {
+        return if (Build.VERSION.SDK_INT > Build.VERSION_CODES.N) {
+            val locale = getLocale(language)
+            val config = Configuration(context.resources.configuration)
+            config.setLocale(locale)
+            context.createConfigurationContext(config)
+        } else {
+            context
+        }
     }
 
     companion object {
@@ -81,6 +108,7 @@ class LocaleHelper private constructor() {
                     Language.ENGLISH.code,
                 )
             instance.currentLocale = Language.find(code)
+            Locale.setDefault(getLocale(instance.currentLocale))
         }
 
         fun getLocale(language: Language): Locale {

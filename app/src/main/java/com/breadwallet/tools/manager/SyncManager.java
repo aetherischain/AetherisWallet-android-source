@@ -156,7 +156,6 @@ public class SyncManager {
     private class SyncProgressTask extends Thread {
 
         public double progressStatus = 0;
-        private BreadActivity app;
 
         public SyncProgressTask() {
             progressStatus = 0;
@@ -166,16 +165,17 @@ public class SyncManager {
         public void run() {
             if (running) return;
             try {
-                app = BreadActivity.getApp();
+                BreadActivity app = BreadActivity.getApp();
                 progressStatus = 0;
                 running = true;
                 Timber.d("timber: run: starting: %s", progressStatus);
 
-                if (app != null) {
+                if (app != null && !app.isFinishing() && !app.isDestroyed()) {
+                    final BreadActivity uiApp = app;
                     final long lastBlockTimeStamp =
                         BRPeerManager.getInstance().getLastBlockTimestamp() *
                         1000;
-                    app.runOnUiThread(
+                    uiApp.runOnUiThread(
                         new Runnable() {
                             @Override
                             public void run() {
@@ -183,15 +183,11 @@ public class SyncManager {
                                     TxManager.getInstance()
                                         .syncingProgressViewHolder !=
                                     null
-                                ) TxManager.getInstance()
-                                    .syncingProgressViewHolder.progress.setProgress(
-                                        (int) (progressStatus * 100)
-                                    );
-                                if (
-                                    TxManager.getInstance()
-                                        .syncingProgressViewHolder !=
-                                    null
                                 ) {
+                                    TxManager.getInstance()
+                                        .syncingProgressViewHolder.progress.setProgress(
+                                            (int) (progressStatus * 100)
+                                        );
                                     TxManager.getInstance()
                                         .syncingProgressViewHolder.date.setText(
                                             Utils.formatTimeStamp(
@@ -201,10 +197,9 @@ public class SyncManager {
                                         );
                                     TxManager.getInstance()
                                         .syncingProgressViewHolder.label.setText(
-                                            BreadActivity.getApp()
-                                                .getString(
-                                                    R.string.SyncingView_header
-                                                )
+                                            uiApp.getString(
+                                                R.string.SyncingView_header
+                                            )
                                         );
                                 }
                             }
@@ -212,9 +207,11 @@ public class SyncManager {
                     );
                 }
 
-                while (running) {
-                    if (app != null) {
-                        int startHeight = BRSharedPrefs.getStartHeight(app);
+                while (running && !isInterrupted()) {
+                    app = BreadActivity.getApp();
+                    if (app != null && !app.isFinishing() && !app.isDestroyed()) {
+                        final BreadActivity uiApp = app;
+                        int startHeight = BRSharedPrefs.getStartHeight(uiApp);
                         progressStatus = BRPeerManager.syncProgress(
                             startHeight
                         );
@@ -228,23 +225,10 @@ public class SyncManager {
                             1000;
                         final int currentBlockHeight =
                             BRPeerManager.getCurrentBlockHeight();
-                        app.runOnUiThread(
+                        uiApp.runOnUiThread(
                             new Runnable() {
                                 @Override
                                 public void run() {
-                                    if (
-                                        TxManager.getInstance().currentPrompt !=
-                                        PromptManager.PromptItem.SYNCING
-                                    ) {
-                                        Timber.d(
-                                            "timber: run: currentPrompt != SYNCING, showPrompt(SYNCING) ...."
-                                        );
-                                        TxManager.getInstance()
-                                            .showPrompt(
-                                                app,
-                                                PromptManager.PromptItem.SYNCING
-                                            );
-                                    }
                                     if (
                                         TxManager.getInstance()
                                             .syncingProgressViewHolder !=
@@ -269,10 +253,9 @@ public class SyncManager {
                                             .syncingProgressViewHolder.label.setText(
                                                 String.format(
                                                     "%s %s - %d",
-                                                    BreadActivity.getApp()
-                                                        .getString(
-                                                            R.string.SyncingView_header
-                                                        ),
+                                                    uiApp.getString(
+                                                        R.string.SyncingView_header
+                                                    ),
                                                     progressString,
                                                     currentBlockHeight
                                                 )
@@ -281,23 +264,14 @@ public class SyncManager {
                                 }
                             }
                         );
-                    } else {
-                        app = BreadActivity.getApp();
                     }
 
-                    ///DEV kcw-grunt 26-10-24
-                    /// DUMB sleep was slowing sync dramatically
-                    /// Why is this here?
-                    /// Reduced it from 500msec to 100msec until refactor
-                    /// Poor control flow, loop should continue for the next task
                     try {
-                        Thread.sleep(100);
+                        Thread.sleep(1000);
                     } catch (InterruptedException e) {
-                        Timber.e(
-                            e,
-                            "timber:run: SyncManager.run Thread.sleep was Interrupted:%s",
-                            Thread.currentThread().getName()
-                        );
+                        running = false;
+                        Thread.currentThread().interrupt();
+                        break;
                     }
                 }
                 Timber.d(
@@ -307,18 +281,21 @@ public class SyncManager {
             } finally {
                 running = false;
                 progressStatus = 0;
-                if (app != null) app.runOnUiThread(
-                    new Runnable() {
-                        @Override
-                        public void run() {
-                            TxManager.getInstance()
-                                .hidePrompt(
-                                    app,
-                                    PromptManager.PromptItem.SYNCING
-                                );
+                final BreadActivity finishApp = BreadActivity.getApp();
+                if (finishApp != null && !finishApp.isFinishing() && !finishApp.isDestroyed()) {
+                    finishApp.runOnUiThread(
+                        new Runnable() {
+                            @Override
+                            public void run() {
+                                TxManager.getInstance()
+                                    .hidePrompt(
+                                        finishApp,
+                                        PromptManager.PromptItem.SYNCING
+                                    );
+                            }
                         }
-                    }
-                );
+                    );
+                }
             }
         }
     }

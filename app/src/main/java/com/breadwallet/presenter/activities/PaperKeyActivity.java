@@ -133,7 +133,7 @@ public class PaperKeyActivity extends BRActivity {
                 0
             );
             IllegalArgumentException ex = new IllegalArgumentException(
-                "Paper Key error, please contact support at contact@litecoin.net: " +
+                "Paper Key error, please contact support at contact@aetherischain.com: " +
                 wordArray.length
             );
             Timber.e(ex);

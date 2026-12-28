@@ -11,6 +11,7 @@ enum class Language(
     val desc: String,
 ) {
     ENGLISH("en", "English", "Select language"),
+    ROMANIAN("ro", "Română", "Selectează limba"),
     GERMAN("de", "Deutsch", "Sprache auswählen"),
     SPANISH("es", "Español", "Seleccione el idioma"),
     FRENCH("fr", "Français", "Sélectionner la langue"),
@@ -18,13 +19,13 @@ enum class Language(
     ITALIAN("it", "Italiano", "Seleziona la lingua"),
     PORTUGUESE("pt", "Português", "Selecione o idioma"),
     TURKISH("tr", "Türkçe", "Dil Seçin"),
-    UKRAINIAN("uk", "Yкраїнський", "Оберіть мову"),
-    RUSSIAN("ru", "Pусский", "Выберите язык"),
+    UKRAINIAN("uk", "Українська", "Оберіть мову"),
+    RUSSIAN("ru", "Русский", "Выберите язык"),
     KOREAN("ko", "한국어", "언어 선택"),
     JAPANESE("ja", "日本語", "言語を選択する"),
     CHINESE_SIMPLIFIED("zh-CN", "简化字", "选择语言"),
     CHINESE_TRADITIONAL("zh-TW", "繁體字", "選擇語言"),
-    ARABIC("ar", "عربي", "اخter اللغة"),
+    ARABIC("ar", "عربي", "اختر اللغة"),
     POLISH("pl", "Polski", "Wybierz język")
     ;
 

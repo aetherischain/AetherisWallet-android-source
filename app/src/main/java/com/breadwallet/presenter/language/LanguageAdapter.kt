@@ -32,16 +32,19 @@ class LanguageAdapter(val languages: Array<Language>) : RecyclerView.Adapter<Lan
     ) {
         val language = languages[position]
         with(holder.lang) {
+            setOnCheckedChangeListener(null)
             text = language.title
             isChecked = selectedPosition == position
-            setOnCheckedChangeListener { radioButton, isChecked ->
-                if (isChecked) {
-                    onLanguageChecked?.invoke(language)
-                    radioButton.post {
-                        notifyItemChanged(selectedPosition)
-                        selectedPosition = position
-                    }
+            setOnClickListener {
+                val adapterPos = holder.bindingAdapterPosition
+                if (adapterPos == RecyclerView.NO_POSITION) return@setOnClickListener
+                val prev = selectedPosition
+                selectedPosition = adapterPos
+                if (prev != adapterPos) {
+                    notifyItemChanged(prev)
+                    notifyItemChanged(adapterPos)
                 }
+                onLanguageChecked?.invoke(languages[adapterPos])
             }
         }
     }

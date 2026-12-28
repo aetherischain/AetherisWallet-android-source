@@ -5,7 +5,7 @@
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:animateLayoutChanges="true"
-    android:background="@color/extra_light_blue_background"
+    android:background="@color/cosmic_bg_top"
     android:clipChildren="false"
     android:clipToPadding="false"
     android:descendantFocusability="beforeDescendants"
@@ -34,8 +34,8 @@
             <androidx.appcompat.widget.Toolbar
                 android:id="@+id/bread_bar"
                 android:layout_width="match_parent"
-                android:layout_height="85dp"
-                android:background="@color/litecoin_litewallet_blue"
+                android:layout_height="82dp"
+                android:background="@color/cosmic_nav_bg"
                 android:clipChildren="false"
                 android:clipToPadding="false"
                 app:contentInsetEnd="0dp"
@@ -125,8 +125,15 @@
         android:id="@+id/fragment_container"
         android:layout_width="match_parent"
         android:layout_height="match_parent"
-        android:layout_above="@+id/bottomNav"
+        android:layout_above="@+id/bottom_nav_divider"
         android:layout_below="@+id/toolbar_layout" />
+
+    <View
+        android:id="@+id/bottom_nav_divider"
+        android:layout_width="match_parent"
+        android:layout_height="1dp"
+        android:layout_above="@+id/bottomNav"
+        android:background="@color/cosmic_nav_divider" />
 
     <com.google.android.material.bottomnavigation.BottomNavigationView
         android:id="@+id/bottomNav"
@@ -134,8 +141,9 @@
         android:layout_height="64dp"
         android:layout_alignParentBottom="true"
         android:theme="@style/BottomNavTheme"
-        app:backgroundTint="@color/litecoin_litewallet_blue"
+        app:backgroundTint="@color/cosmic_nav_bg"
         app:itemIconTint="@color/bottom_nav_icon_tint_selector"
+        app:itemTextColor="@color/bottom_nav_icon_tint_selector"
         app:labelVisibilityMode="labeled"
         tools:menu="@menu/bottom_nav_menu_us" />
 

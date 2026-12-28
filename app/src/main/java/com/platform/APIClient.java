@@ -52,6 +52,13 @@ public class APIClient {
         Locale.US
     );
 
+    private static final OkHttpClient SHARED_CLIENT = new OkHttpClient.Builder()
+        .followRedirects(false)
+        .connectTimeout(20, TimeUnit.SECONDS)
+        .readTimeout(25, TimeUnit.SECONDS)
+        .writeTimeout(25, TimeUnit.SECONDS)
+        .build();
+
     private boolean platformUpdating = false;
     private AtomicInteger itemsLeftToUpdate = new AtomicInteger(0);
 
@@ -114,23 +121,18 @@ public class APIClient {
             .header("Accept-Language", lang)
             .build();
 
-        Response response;
+        Response response = null;
         ResponseBody postReqBody;
         byte[] data = new byte[0];
         try {
-            OkHttpClient client = new OkHttpClient.Builder()
-                .followRedirects(false)
-                .connectTimeout(60, TimeUnit.SECONDS)
-                /*.addInterceptor(new LoggingInterceptor())*/.build();
-
-            // DEV Uncomment to see values
-            // Timber.d("timber: sendRequest: headers for : %s \n %s", request.url(), request.headers());
-
-            String agent = Utils.getAgentString(ctx, "OkHttp/3.4.1");
+            String agent = Utils.getAgentString(ctx, "OkHttp/4.12.0");
             request = request.newBuilder().header("User-agent", agent).build();
-            response = client.newCall(request).execute();
+            response = SHARED_CLIENT.newCall(request).execute();
             try {
-                data = response.body().bytes();
+                ResponseBody body = response.body();
+                if (body != null) {
+                    data = body.bytes();
+                }
             } catch (IOException e) {
                 Timber.e(e);
             }
@@ -175,6 +177,7 @@ public class APIClient {
             }
         } catch (IOException e) {
             Timber.e(e);
+            if (response != null) response.close();
             return new Response.Builder()
                 .code(599)
                 .request(request)

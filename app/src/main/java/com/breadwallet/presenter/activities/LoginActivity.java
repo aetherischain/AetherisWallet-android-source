@@ -9,8 +9,10 @@ import android.animation.AnimatorListenerAdapter;
 import android.content.Intent;
 import android.content.pm.PackageInfo;
 import android.content.pm.PackageManager;
+import android.graphics.Color;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.Looper;
 import android.view.View;
 import android.view.ViewGroup;
 import android.view.animation.AccelerateInterpolator;
@@ -26,7 +28,6 @@ import com.breadwallet.R;
 import com.breadwallet.presenter.activities.camera.ScanQRActivity;
 import com.breadwallet.presenter.activities.util.BRActivity;
 import com.breadwallet.presenter.customviews.BRKeyboard;
-import com.breadwallet.presenter.entities.CurrencyEntity;
 import com.breadwallet.presenter.interfaces.BRAuthCompletion;
 import com.breadwallet.tools.animation.BRAnimator;
 import com.breadwallet.tools.animation.BRDialog;
@@ -34,15 +35,11 @@ import com.breadwallet.tools.animation.SpringAnimator;
 import com.breadwallet.tools.manager.BRSharedPrefs;
 import com.breadwallet.tools.security.AuthManager;
 import com.breadwallet.tools.security.BRKeyStore;
-import com.breadwallet.tools.sqlite.CurrencyDataSource;
 import com.breadwallet.tools.threads.BRExecutor;
 import com.breadwallet.tools.util.BRConstants;
-import com.breadwallet.tools.util.BRCurrency;
 import com.breadwallet.wallet.BRWalletManager;
 import com.google.android.material.snackbar.Snackbar;
 import com.platform.APIClient;
-import java.math.BigDecimal;
-import java.util.Locale;
 import timber.log.Timber;
 
 public class LoginActivity extends BRActivity {
@@ -63,12 +60,13 @@ public class LoginActivity extends BRActivity {
     private TextView unlockedText;
     private TextView enterPinLabel;
     private TextView versionText;
-    private ViewGroup ltcPriceConstraintLayout;
-
-    private TextView ltcPriceTextView;
-    private TextView ltcPriceDescTextView;
+    private View heroBrandCard;
+    private View pinPanelCard;
+    private View keypadCard;
 
     private ImageButton fingerPrint;
+    private final Handler autoPromptHandler = new Handler(Looper.getMainLooper());
+    private Runnable autoPromptRunnable;
     public static boolean appVisible = false;
     private boolean inputAllowed = true;
 
@@ -80,7 +78,12 @@ public class LoginActivity extends BRActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_pin);
-        View parentLayout = findViewById(android.R.id.content);
+        getWindow().setStatusBarColor(Color.parseColor("#060A1D"));
+        getWindow().setNavigationBarColor(Color.parseColor("#060A1D"));
+        View decorView = getWindow().getDecorView();
+        decorView.setSystemUiVisibility(
+            decorView.getSystemUiVisibility() & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+        );
         String pin = BRKeyStore.getPinCode(this);
         if (pin.isEmpty() || (pin.length() != 6 && pin.length() != 4)) {
             Intent intent = new Intent(this, SetPinActivity.class);
@@ -96,13 +99,13 @@ public class LoginActivity extends BRActivity {
         fingerPrint = findViewById(R.id.fingerprint_icon);
         versionText = findViewById(R.id.version_text);
 
-        ltcPriceTextView = findViewById(R.id.ltcPriceTextView);
-        ltcPriceDescTextView = findViewById(R.id.ltcPriceDescTextView);
+        heroBrandCard = findViewById(R.id.hero_brand_card);
+        pinPanelCard = findViewById(R.id.pin_panel_card);
+        keypadCard = findViewById(R.id.keypad_card);
 
         unlockedImage = findViewById(R.id.unlocked_image);
         unlockedText = findViewById(R.id.unlocked_text);
         enterPinLabel = findViewById(R.id.enter_pin_label);
-        ltcPriceConstraintLayout = findViewById(R.id.ltcPriceConstraintLayout);
 
         dot1 = findViewById(R.id.dot1);
         dot2 = findViewById(R.id.dot2);
@@ -114,11 +117,7 @@ public class LoginActivity extends BRActivity {
         keyboard.addOnInsertListener(key -> handleClick(key));
         keyboard.setBRButtonTextColor(R.color.white);
         keyboard.setShowDot(false);
-
-        keyboard.setCustomButtonBackgroundColor(
-            10,
-            getColor(android.R.color.transparent)
-        );
+        keyboard.setBRButtonBackgroundResId(R.drawable.bg_cosmic_key_btn);
         keyboard.setDeleteImage(getDrawable(R.drawable.ic_delete_white));
         versionText.setText(BRConstants.APP_VERSION_NAME_CODE);
 
@@ -198,46 +197,18 @@ public class LoginActivity extends BRActivity {
             );
         }
 
-        new Handler()
-            .postDelayed(
-                () -> {
-                    if (
-                        fingerPrint != null && useFingerprint
-                    ) fingerPrint.performClick();
-                },
-                500
-            );
-
-        setCurrentLtcPrice();
-    }
-
-    private void setCurrentLtcPrice() {
-        String iso = BRSharedPrefs.getIsoSymbol(this);
-
-        String formattedCurrency = null;
-        CurrencyEntity currency = CurrencyDataSource.getInstance(
-            this
-        ).getCurrencyByIso(iso);
-        if (currency != null) {
-            final BigDecimal roundedPriceAmount = new BigDecimal(currency.rate)
-                .multiply(new BigDecimal(100))
-                .divide(new BigDecimal(100), 2, BRConstants.ROUNDING_MODE);
-            formattedCurrency = BRCurrency.getFormattedCurrencyString(
-                this,
-                iso,
-                roundedPriceAmount
-            );
-        } else {
-            Timber.w("The currency related to %s is NULL", iso);
-        }
-
-        if (formattedCurrency != null) {
-            ltcPriceTextView.setText(
-                getString(R.string.Login_AETHPrice, formattedCurrency)
-            );
-            ltcPriceDescTextView.setText(
-                getString(R.string.Login_currentAETHPrice, iso)
-            );
+        if (useFingerprint) {
+            autoPromptRunnable = () -> {
+                if (
+                    fingerPrint != null &&
+                    !isFinishing() &&
+                    !isDestroyed() &&
+                    !getSupportFragmentManager().isStateSaved()
+                ) {
+                    fingerPrint.performClick();
+                }
+            };
+            autoPromptHandler.postDelayed(autoPromptRunnable, 500);
         }
     }
 
@@ -262,6 +233,9 @@ public class LoginActivity extends BRActivity {
     protected void onPause() {
         super.onPause();
         appVisible = false;
+        if (autoPromptRunnable != null) {
+            autoPromptHandler.removeCallbacks(autoPromptRunnable);
+        }
     }
 
     private void handleClick(String key) {
@@ -304,22 +278,40 @@ public class LoginActivity extends BRActivity {
 
     private void unlockWallet() {
         pin = new StringBuilder();
-        ltcPriceConstraintLayout
-            .animate()
-            .translationY(-600)
-            .setInterpolator(new AccelerateInterpolator());
-        pinLayout
-            .animate()
-            .translationY(-2000)
-            .setInterpolator(new AccelerateInterpolator());
-        enterPinLabel
-            .animate()
-            .translationY(-1800)
-            .setInterpolator(new AccelerateInterpolator());
-        keyboard
-            .animate()
-            .translationY(2000)
-            .setInterpolator(new AccelerateInterpolator());
+        if (heroBrandCard != null) {
+            heroBrandCard
+                .animate()
+                .alpha(0f)
+                .translationY(-300)
+                .setInterpolator(new AccelerateInterpolator());
+        }
+        if (pinPanelCard != null) {
+            pinPanelCard
+                .animate()
+                .alpha(0f)
+                .translationY(-400)
+                .setInterpolator(new AccelerateInterpolator());
+        }
+        if (keypadCard != null) {
+            keypadCard
+                .animate()
+                .alpha(0f)
+                .translationY(1200)
+                .setInterpolator(new AccelerateInterpolator());
+        } else {
+            pinLayout
+                .animate()
+                .translationY(-2000)
+                .setInterpolator(new AccelerateInterpolator());
+            enterPinLabel
+                .animate()
+                .translationY(-1800)
+                .setInterpolator(new AccelerateInterpolator());
+            keyboard
+                .animate()
+                .translationY(2000)
+                .setInterpolator(new AccelerateInterpolator());
+        }
         unlockedImage
             .animate()
             .alpha(1f)
@@ -328,9 +320,10 @@ public class LoginActivity extends BRActivity {
                     @Override
                     public void onAnimationEnd(Animator animation) {
                         super.onAnimationEnd(animation);
-                        new Handler()
+                        new Handler(Looper.getMainLooper())
                             .postDelayed(
                                 () -> {
+                                    if (isFinishing() || isDestroyed()) return;
                                     Intent intent = new Intent(
                                         LoginActivity.this,
                                         BreadActivity.class
@@ -344,7 +337,7 @@ public class LoginActivity extends BRActivity {
                                         LoginActivity.this.finish();
                                     }
                                 },
-                                400
+                                350
                             );
                     }
                 }
@@ -377,7 +370,8 @@ public class LoginActivity extends BRActivity {
                 dot4,
                 dot5,
                 dot6,
-                R.drawable.ic_pin_dot_white,
+                R.drawable.ic_cosmic_pin_dot_empty,
+                R.drawable.ic_cosmic_pin_dot_filled,
                 () -> {
                     inputAllowed = false;
                     if (

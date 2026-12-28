@@ -83,4 +83,15 @@
     <color name="very_light_pink">#bdbdbd</color>
     <color name="very_light_pink_two">#f2f2f2</color>
     <color name="litecoin_litewallet_blue_darker">#000E1D</color>
+
+    <!-- Cosmic Dark Home Theme -->
+    <color name="cosmic_bg_top">#060A1D</color>
+    <color name="cosmic_nav_bg">#080D26</color>
+    <color name="cosmic_nav_unselected">#8C9BCE</color>
+    <color name="cosmic_nav_divider">#1D2B63</color>
+    <color name="cosmic_text_muted">#8D9DCE</color>
+    <color name="cosmic_accent_blue">#6D96FF</color>
+    <color name="cosmic_green">#3AE39C</color>
+    <color name="cosmic_red">#FF6E91</color>
+    <color name="cosmic_tx_divider">#1A2657</color>
 </resources>

@@ -6,6 +6,7 @@ import android.content.Context;
 import android.content.Intent;
 import android.content.IntentFilter;
 import android.content.pm.PackageManager;
+import android.graphics.Color;
 import android.graphics.Point;
 import android.net.ConnectivityManager;
 import android.net.Uri;
@@ -13,6 +14,7 @@ import android.os.Build;
 import android.os.Bundle;
 import android.os.Handler;
 import android.telephony.TelephonyManager;
+import android.view.View;
 import android.view.ViewTreeObserver;
 import android.view.animation.AnimationUtils;
 import android.widget.Button;
@@ -42,6 +44,7 @@ import com.breadwallet.presenter.history.HistoryFragment;
 import com.breadwallet.tools.animation.BRAnimator;
 import com.breadwallet.tools.animation.TextSizeTransition;
 import com.breadwallet.tools.manager.BRSharedPrefs;
+import com.breadwallet.tools.manager.GitHubUpdateManager;
 import com.breadwallet.tools.manager.InternetManager;
 import com.breadwallet.tools.manager.SyncManager;
 import com.breadwallet.tools.security.BitcoinUrlHandler;
@@ -86,6 +89,8 @@ public class BreadActivity
     private TextView equals;
     private ImageButton menuBut;
     private TextView balanceTxtV;
+    private View toolbarLayout;
+    private androidx.appcompat.widget.Toolbar breadBar;
 
     public static boolean appVisible = false;
     public ViewFlipper barFlipper;
@@ -120,6 +125,11 @@ public class BreadActivity
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_bread);
+        getWindow().setStatusBarColor(Color.parseColor("#060A1D"));
+        View decorView = getWindow().getDecorView();
+        decorView.setSystemUiVisibility(
+            decorView.getSystemUiVisibility() & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+        );
 
         app = this;
         getWindowManager().getDefaultDisplay().getSize(screenParametersPoint);
@@ -156,6 +166,11 @@ public class BreadActivity
 
         setupNotificationPermission();
         showInAppReviewDialogIfNeeded();
+        mHandler.postDelayed(() -> {
+            if (!isFinishing() && !isDestroyed()) {
+                GitHubUpdateManager.checkForUpdateIfDue(BreadActivity.this);
+            }
+        }, 2500);
     }
 
     private void setupNotificationPermission() {
@@ -281,9 +296,15 @@ public class BreadActivity
     }
 
     public boolean handleNavigationItemSelected(int menuItemId) {
-        if (mSelectedBottomNavItem == menuItemId) return true;
+        int backStackCount = getSupportFragmentManager().getBackStackEntryCount();
+        if (mSelectedBottomNavItem == menuItemId && backStackCount == 0) return true;
+        if (backStackCount > 0 && (menuItemId == R.id.nav_history || menuItemId == R.id.nav_stake)) {
+            getSupportFragmentManager().popBackStack(null, androidx.fragment.app.FragmentManager.POP_BACK_STACK_INCLUSIVE);
+        }
         mSelectedBottomNavItem = menuItemId;
         if (menuItemId == R.id.nav_history) {
+            if (breadBar != null) breadBar.setVisibility(View.GONE);
+            updateToolbarLayoutVisibility();
             ExtensionKt.replaceFragment(
                 BreadActivity.this,
                 new HistoryFragment(),
@@ -306,6 +327,8 @@ public class BreadActivity
             customTabsIntent.launchUrl(this, Uri.parse("https://qutrade.io/en/?market=aeth_usdt"));
             return false;
         } else if (menuItemId == R.id.nav_stake) {
+            if (breadBar != null) breadBar.setVisibility(View.VISIBLE);
+            updateToolbarLayoutVisibility();
             ExtensionKt.replaceFragment(
                 BreadActivity.this,
                 new com.breadwallet.presenter.fragments.FragmentStake(),
@@ -314,6 +337,12 @@ public class BreadActivity
             );
         }
         return true;
+    }
+
+    public void selectStakeTab() {
+        if (bottomNav != null) {
+            bottomNav.setSelectedItemId(R.id.nav_stake);
+        }
     }
 
     private void swap() {
@@ -505,11 +534,23 @@ public class BreadActivity
     @Override
     protected void onDestroy() {
         super.onDestroy();
-        unregisterReceiver(mConnectionReceiver);
+        mHandler.removeCallbacksAndMessages(null);
+        if (mConnectionReceiver != null) {
+            try {
+                unregisterReceiver(mConnectionReceiver);
+            } catch (IllegalArgumentException ignored) {
+            }
+        }
+        InternetManager.removeConnectionListener(this);
+        if (app == this) {
+            app = null;
+        }
     }
 
     private void initializeViews() {
         menuBut = findViewById(R.id.menuBut);
+        toolbarLayout = findViewById(R.id.toolbar_layout);
+        breadBar = findViewById(R.id.bread_bar);
         bottomNav = findViewById(R.id.bottomNav);
         bottomNav.getMenu().clear();
         bottomNav.inflateMenu(
@@ -523,6 +564,9 @@ public class BreadActivity
         toolBarConstraintLayout = findViewById(R.id.bread_toolbar);
 
         barFlipper = findViewById(R.id.tool_bar_flipper);
+        if (barFlipper != null) {
+            barFlipper.setMeasureAllChildren(false);
+        }
 
         final ViewTreeObserver observer = primaryPrice.getViewTreeObserver();
         observer.addOnGlobalLayoutListener(
@@ -675,10 +719,18 @@ public class BreadActivity
         }
     }
 
+    private void updateToolbarLayoutVisibility() {
+        if (toolbarLayout == null) return;
+        boolean hasBanner = barFlipper != null && barFlipper.getChildCount() > 1;
+        boolean barVisible = breadBar != null && breadBar.getVisibility() == View.VISIBLE;
+        toolbarLayout.setVisibility((hasBanner || barVisible) ? View.VISIBLE : View.GONE);
+    }
+
     public void removeNotificationBar() {
         if (barFlipper.getChildCount() == 1) return;
         barFlipper.removeViewAt(1);
         barFlipper.setDisplayedChild(0);
+        updateToolbarLayoutVisibility();
     }
 
     public void addNotificationBar() {
@@ -686,5 +738,6 @@ public class BreadActivity
         BRNotificationBar view = new BRNotificationBar(this);
         barFlipper.addView(view);
         barFlipper.setDisplayedChild(1);
+        updateToolbarLayoutVisibility();
     }
 }

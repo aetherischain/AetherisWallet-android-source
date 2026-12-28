@@ -19,6 +19,7 @@ import androidx.annotation.LayoutRes;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 
+import com.breadwallet.BuildConfig;
 import com.breadwallet.R;
 import com.breadwallet.presenter.activities.DisabledActivity;
 import com.breadwallet.presenter.activities.InputWordsActivity;
@@ -27,6 +28,7 @@ import com.breadwallet.presenter.activities.util.BRActivity;
 import com.breadwallet.presenter.entities.BRSettingsItem;
 import com.breadwallet.presenter.interfaces.BRAuthCompletion;
 import com.breadwallet.tools.manager.BRSharedPrefs;
+import com.breadwallet.tools.manager.GitHubUpdateManager;
 import com.breadwallet.tools.security.AuthManager;
 import com.platform.APIClient;
 import com.breadwallet.tools.animation.BRAnimator;
@@ -196,6 +198,13 @@ public class SettingsActivity extends BRActivity {
             startActivity(intent);
             overridePendingTransition(R.anim.enter_from_right, R.anim.exit_to_left);
         }, false));
+
+        /*Check for Updates (GitHub Releases while not installed via Play Store)*/
+        if (GitHubUpdateManager.isEnabledForDevice(this)) {
+            items.add(new BRSettingsItem(getString(R.string.Settings_checkUpdates), BuildConfig.VERSION_NAME, v -> {
+                GitHubUpdateManager.checkManually(SettingsActivity.this);
+            }, false));
+        }
 
         /*SPACER*/
         items.add(new BRSettingsItem("", "", null, true));

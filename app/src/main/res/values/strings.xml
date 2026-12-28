@@ -4,7 +4,7 @@
     <!-- About screen blog label -->
     <string name="About.blog">Website</string>
     <!-- About screen footer -->
-    <string name="About.footer">Made by the Aetheris Wallet Team of the Aetheris Foundation\n%1$s</string>
+    <string name="About.footer">Made by the Aetheris Wallet Team\n%1$s</string>
     <!-- About app version -->
     <string name="About.appVersion" translatable="false">%1$s</string>
     <!-- Privay Policy button label -->
@@ -712,7 +712,7 @@
     <!-- 1 of 3 -->
     <string name="WritePaperPhrase.step">%1$d of %2$d</string>
 
-    <string name="Donate.title">Donate to the Aetheris Foundation (%1$s)</string>
+    <string name="Donate.title">Donate to the Aetheris Team (%1$s)</string>
     <string name="Confirmation.processingAndDonationTime">Processing time: These transactions will take %1$s minutes to process.</string>
     <string name="Donate.title.confirmation">Confirm Donation</string>
     <string name="Confirmation.donateLabel">Amount to Donate:</string>
@@ -754,8 +754,8 @@
   <string name="JailbreakWarnings.close">Close</string>
 
   <!-- donation dialog -->
-  <string name="Donate.Dialog.title">Donate to the Aetheris Foundation</string>
-  <string name="Donate.Dialog.message">We appreciate your donation to the Aetheris Foundation. Donations are final and can not be refunded. Thanks for your continuing support.</string>
+  <string name="Donate.Dialog.title">Donate to the Aetheris Team</string>
+  <string name="Donate.Dialog.message">We appreciate your donation to the Aetheris Team. Donations are final and can not be refunded. Thanks for your continuing support.</string>
   <string name="Donate.Dialog.Positive.text">Donate</string>
   <string name="Donate.Dialog.Negative.text">Cancel</string>
   <string name="Donate.toThe.LWTeam">Donate to: Aetheris Wallet Infrastructure</string>

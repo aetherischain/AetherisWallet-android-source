@@ -65,25 +65,27 @@ public class BRExecutor implements RejectedExecutionHandler {
 
         // setting the thread pool executor for mForBackgroundTasks;
         mForBackgroundTasks = new ThreadPoolExecutor(
-                NUMBER_OF_CORES * 4,
-                NUMBER_OF_CORES * 16,
-                60L,
+                4,
+                Math.max(8, NUMBER_OF_CORES * 2),
+                30L,
                 TimeUnit.SECONDS,
                 new LinkedBlockingQueue<Runnable>(),
                 backgroundPriorityThreadFactory,
                 this
         );
+        mForBackgroundTasks.allowCoreThreadTimeOut(true);
 
         // setting the thread pool executor for mForLightWeightBackgroundTasks;
         mForLightWeightBackgroundTasks = new ThreadPoolExecutor(
-                NUMBER_OF_CORES * 16,
-                NUMBER_OF_CORES *64,
-                5L,
+                4,
+                Math.max(12, NUMBER_OF_CORES * 3),
+                15L,
                 TimeUnit.SECONDS,
                 new LinkedBlockingQueue<Runnable>(),
                 backgroundPriorityThreadFactory,
                 this
         );
+        mForLightWeightBackgroundTasks.allowCoreThreadTimeOut(true);
 //        // setting the thread pool executor for mForLightWeightBackgroundTasks;
 //        mForSerializedTasks = new ThreadPoolExecutor(
 //                1,

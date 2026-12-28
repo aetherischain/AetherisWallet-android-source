@@ -4,7 +4,7 @@
     <!-- About screen blog label -->
   <string name="About.blog">веб-сайт</string>
   <!-- About screen footer -->
-  <string name="About.footer">Створено командою Litewallet Litecoin Foundation\n%1$s</string>
+  <string name="About.footer">Створено командою Aetheris Wallet Aetheris Team\n%1$s</string>
   <!-- About app version -->
     <!-- Privay Policy button label -->
   <string name="About.privacy">Політика конфіденційності</string>
@@ -22,15 +22,15 @@
   <!-- Loading Wallet Message -->
   <string name="Account.loadingMessage">Завантаження гаманця</string>
   <!-- Default wallet name -->
-  <string name="AccountHeader.defaultWalletName">Мій Litewallet</string>
+  <string name="AccountHeader.defaultWalletName">Мій Aetheris Wallet</string>
   <!-- Third party keyboard warning -->
   <string name="Alert.customKeyboard.android">Схоже, ви використовуєте клавіатуру стороннього розробника, яка може записувати те, що ви вводите, і викрадати ваш Paper Key. Для додаткового захисту перейдіть на клавіатуру Android за умовчанням.</string>
   <!-- Error alert title -->
   <string name="Alert.error">Помилка</string>
   <!-- Keystore error -->
-  <string name="Alert.keystore.generic.android">Виникла проблема зі сховищем ключів ОС Android, зв’яжіться з litewallet@litecoinfoundation.net</string>
+  <string name="Alert.keystore.generic.android">Виникла проблема зі сховищем ключів ОС Android, зв’яжіться з Aetheris Wallet@AetherisTeam.net</string>
   <!-- KeyStore error, keys are invalidated -->
-  <string name="Alert.keystore.invalidated.android">Ваші зашифровані дані Litewallet нещодавно було визнано недійсними, оскільки екран блокування Android було вимкнено.</string>
+  <string name="Alert.keystore.invalidated.android">Ваші зашифровані дані Aetheris Wallet нещодавно було визнано недійсними, оскільки екран блокування Android було вимкнено.</string>
   <!-- Keystore error title -->
   <string name="Alert.keystore.title.android">Помилка Android KeyStore</string>
   <!-- No internet alert message -->
@@ -99,13 +99,13 @@
   <!-- Word label eg. Word #1, Word #2 -->
   <string name="ConfirmPaperPhrase.word">Слово #%1$s</string>
   <!-- Litecoin denomination picker label -->
-  <string name="DefaultCurrency.litecoinLabel">Litecoin Блок дисплея</string>
+  <string name="DefaultCurrency.litecoinLabel">Aetheris Блок дисплея</string>
   <!-- Exchange rate label -->
   <string name="DefaultCurrency.rateLabel">Обмінний курс</string>
   <!-- Email unavailable alert title -->
     <!-- Email unavailable alert title -->
   <!-- Message that gets shown when we've detected the user has encountered the looping lock-screen bug. (preserve [ ] characters) -->
-  <string name="ErrorMessages.loopingLockScreen.android">Litewallet не може бути автентифікований через помилку у вашій версії Android. [Будь ласка, торкніться тут для отримання додаткової інформації.]</string>
+  <string name="ErrorMessages.loopingLockScreen.android">Aetheris Wallet не може бути автентифікований через помилку у вашій версії Android. [Будь ласка, торкніться тут для отримання додаткової інформації.]</string>
   <!-- Messaging unavailable alert title -->
   <string name="ErrorMessages.messagingUnavailableMessage">Цей пристрій не налаштовано на надсилання повідомлень.</string>
   <!-- Messaging unavailable alert title -->
@@ -129,7 +129,7 @@
   <!-- Checking private key balance progress view text -->
   <string name="Import.checking">Перевірка балансу приватного ключа...</string>
   <!-- Sweep private key confirmation message -->
-  <string name="Import.confirm">Надіслати %1$s з цього приватного ключа у свій гаманець? Мережа Litecoin отримає комісію в розмірі %2$s.</string>
+  <string name="Import.confirm">Надіслати %1$s з цього приватного ключа у свій гаманець? Мережа Aetheris отримає комісію в розмірі %2$s.</string>
   <!-- Duplicate key error message -->
   <string name="Import.Error.duplicate">Цей приватний ключ уже є у вашому гаманці.</string>
   <!-- empty private key error message -->
@@ -147,13 +147,13 @@
   <!-- Caption for graphics -->
   <string name="Import.leftCaption">Гаманець для імпорту</string>
   <!-- Import wallet intro screen message -->
-  <string name="Import.message">Імпорт гаманця передає всі гроші з вашого іншого гаманця у ваш Litewallet за допомогою однієї транзакції.</string>
+  <string name="Import.message">Імпорт гаманця передає всі гроші з вашого іншого гаманця у ваш Aetheris Wallet за допомогою однієї транзакції.</string>
   <!-- Enter password alert view title -->
   <string name="Import.password">Цей закритий ключ захищений паролем.</string>
   <!-- password textfield placeholder -->
   <string name="Import.passwordPlaceholder">пароль</string>
   <!-- Caption for graphics -->
-  <string name="Import.rightCaption">Ваш Litewallet</string>
+  <string name="Import.rightCaption">Ваш Aetheris Wallet</string>
   <!-- Scan Private key button label -->
   <string name="Import.scan">Сканувати приватний ключ</string>
   <!-- Import wallet success alert title -->
@@ -173,15 +173,15 @@
   <!-- Ignore jailbreak warning button -->
   <string name="JailbreakWarnings.ignore">Ігнорувати</string>
   <!-- Jailbreak warning message -->
-  <string name="JailbreakWarnings.messageWithBalance">БЕЗПЕКА ПРИСТРОЮ ПОГРУЗАНА\n Будь-яка програма \'джейлбрейка\' може отримати доступ до даних брелока та вкрасти ваш Litecoin! Негайно зітріть цей гаманець і відновіть його на захищеному пристрої.</string>
+  <string name="JailbreakWarnings.messageWithBalance">БЕЗПЕКА ПРИСТРОЮ ПОГРУЗАНА\n Будь-яка програма \'джейлбрейка\' може отримати доступ до даних брелока та вкрасти ваш Aetheris! Негайно зітріть цей гаманець і відновіть його на захищеному пристрої.</string>
   <!-- Jailbreak warning message -->
-  <string name="JailbreakWarnings.messageWithoutBalance">БЕЗПЕКА ПРИСТРОЮ ПОГІДРЕНО\n Будь-яка програма \'джейлбрейка\' може отримати доступ до даних брелока та вкрасти ваш лайткоін. Будь ласка, використовуйте Litewallet лише на пристрої без джейлбрейка.</string>
+  <string name="JailbreakWarnings.messageWithoutBalance">БЕЗПЕКА ПРИСТРОЮ ПОГІДРЕНО\n Будь-яка програма \'джейлбрейка\' може отримати доступ до даних брелока та вкрасти ваш лайткоін. Будь ласка, використовуйте Aetheris Wallet лише на пристрої без джейлбрейка.</string>
   <!-- Jailbreak warning title -->
   <string name="JailbreakWarnings.title">УВАГА</string>
   <!-- Location services disabled error -->
   <string name="LocationPlugin.disabled">Служби локації вимкнені.</string>
   <!-- No permissions for location services -->
-  <string name="LocationPlugin.notAuthorized">Litewallet не має дозволу на доступ до служб локації.</string>
+  <string name="LocationPlugin.notAuthorized">Aetheris Wallet не має дозволу на доступ до служб локації.</string>
   <!-- Wallet creation date prefix -->
   <string name="ManageWallet.creationDatePrefix">Ви створили свій гаманець на %1$s</string>
   <!-- Manage wallet description text -->
@@ -222,7 +222,7 @@
   <!-- Node status label -->
   <string name="NodeSelector.statusLabel">Стан підключення вузла</string>
   <!-- Node Selector view title -->
-  <string name="NodeSelector.title">Вузли Litecoin</string>
+  <string name="NodeSelector.title">Вузли Aetheris</string>
   <!-- Bad Payment request alert title -->
   <!-- Error opening payment protocol file message -->
   <string name="PaymentProtocol.Errors.corruptedDocument">Непідтримуваний або пошкоджений документ</string>
@@ -233,9 +233,9 @@
   <!-- Payment too small alert title -->
   <string name="PaymentProtocol.Errors.smallOutputError">Не вдалося здійснити платіж</string>
   <!-- Amount too small error message -->
-  <string name="PaymentProtocol.Errors.smallPayment">Платежі Litecoin не можуть бути меншими за %1$s.</string>
+  <string name="PaymentProtocol.Errors.smallPayment">Платежі Aetheris не можуть бути меншими за %1$s.</string>
   <!-- Output too small error message. -->
-  <string name="PaymentProtocol.Errors.smallTransaction">Результати транзакцій Litecoin не можуть бути меншими за %1$s.</string>
+  <string name="PaymentProtocol.Errors.smallTransaction">Результати транзакцій Aetheris не можуть бути меншими за %1$s.</string>
   <!-- Unsupported signature type payment protocol error message -->
   <string name="PaymentProtocol.Errors.unsupportedSignatureType">непідтримуваний тип підпису</string>
   <!-- Untrusted certificate payment protocol error message -->
@@ -256,7 +256,7 @@
   <!-- Transaction rejected prompt title -->
   <string name="Prompts.RecommendRescan.title">Транзакція відхилена</string>
   <!-- Share data prompt body -->
-  <string name="Prompts.ShareData.body">Допоможіть покращити Litewallet, поділившись з нами своїми анонімними даними</string>
+  <string name="Prompts.ShareData.body">Допоможіть покращити Aetheris Wallet, поділившись з нами своїми анонімними даними</string>
   <!-- Share data prompt title -->
   <string name="Prompts.ShareData.title">Поділіться анонімними даними</string>
   <!-- Enable touch ID prompt body -->
@@ -270,11 +270,11 @@
   <!-- Button on fingerprint prompt so the user can enter their PIN instead -->
   <string name="Prompts.TouchId.usePin.android">PIN</string>
   <!-- Upgrade PIN prompt body. -->
-  <string name="Prompts.UpgradePin.body">Litewallet оновлено до використання 6-значного PIN-коду. Торкніться тут, щоб оновити.</string>
+  <string name="Prompts.UpgradePin.body">Aetheris Wallet оновлено до використання 6-значного PIN-коду. Торкніться тут, щоб оновити.</string>
   <!-- Upgrade PIN prompt title. -->
   <string name="Prompts.UpgradePin.title">Оновлення PIN</string>
   <!-- Notifications will be added later but users can set their preferences now, which is why we specify "in the future". -->
-  <string name="PushNotifications.body">Увімкніть сповіщення, щоб у майбутньому отримувати спеціальні повідомлення від Litewallet.</string>
+  <string name="PushNotifications.body">Увімкніть сповіщення, щоб у майбутньому отримувати спеціальні повідомлення від Aetheris Wallet.</string>
   <!-- Push notifications toggle switch label -->
   <string name="PushNotifications.label">Push-повідомлення</string>
   <!-- Push notifications are off label -->
@@ -303,7 +303,7 @@
   <!-- Enter paper key instruction -->
   <string name="RecoverWallet.instruction">Введіть ключ паперу</string>
   <!-- Recover wallet intro -->
-  <string name="RecoverWallet.intro">Відновіть свій Litewallet за допомогою паперового ключа.</string>
+  <string name="RecoverWallet.intro">Відновіть свій Aetheris Wallet за допомогою паперового ключа.</string>
   <!-- Invalid paper key message -->
   <string name="RecoverWallet.invalid">Паперовий ключ, який ви ввели, недійсний. Перевірте кожне слово і повторіть спробу.</string>
   <!-- Previous button accessibility label -->
@@ -331,7 +331,7 @@
   <!-- extimated time -->
   <string name="ReScan.body1">20-45 хвилин</string>
   <!-- Syncing explanation -->
-  <string name="ReScan.body2">Якщо транзакція відображається як завершена в мережі Litecoin, але не у вашому Litewallet.</string>
+  <string name="ReScan.body2">Якщо транзакція відображається як завершена в мережі Aetheris, але не у вашому Aetheris Wallet.</string>
   <!-- Syncing explanation -->
   <string name="ReScan.body3">Ви неодноразово отримуєте повідомлення про помилку, що ваша транзакція відхилена.</string>
   <!-- Start Sync button label -->
@@ -357,11 +357,11 @@
   <!-- Security Center Info -->
   <string name="SecurityCenter.info">Увімкніть усі функції безпеки для максимального захисту.</string>
   <!-- Paper Key button description -->
-  <string name="SecurityCenter.paperKeyDescription">Єдиний спосіб отримати доступ до свого Litecoin, якщо ви втратите або оновите свій телефон.</string>
+  <string name="SecurityCenter.paperKeyDescription">Єдиний спосіб отримати доступ до свого Aetheris, якщо ви втратите або оновите свій телефон.</string>
   <!-- Paper Key button title -->
   <string name="SecurityCenter.paperKeyTitle">Паперовий ключ</string>
   <!-- PIN button description -->
-  <string name="SecurityCenter.pinDescription">Захищає ваш Litewallet від неавторизованих користувачів.</string>
+  <string name="SecurityCenter.pinDescription">Захищає ваш Aetheris Wallet від неавторизованих користувачів.</string>
   <!-- PIN button title -->
   <string name="SecurityCenter.pinTitle">6-значний PIN-код</string>
   <!-- Security Center Title -->
@@ -377,11 +377,11 @@
   <string name="Send.balance">Баланс: %1$s</string>
   <!-- Instructions how to allow the camera access for the app -->
   <!-- Permission required to access camera -->
-  <string name="Send.cameraUnavailabeTitle.android">Litewallet не має доступу до камери</string>
+  <string name="Send.cameraUnavailabeTitle.android">Aetheris Wallet не має доступу до камери</string>
   <!-- Camera not allowed message -->
   <string name="Send.cameraunavailableMessage">Перейдіть до Налаштувань, щоб дозволити доступ до камери.</string>
   <!-- Camera not allowed alert title -->
-  <string name="Send.cameraUnavailableTitle">Litewallet не має доступу до камери</string>
+  <string name="Send.cameraUnavailableTitle">Aetheris Wallet не має доступу до камери</string>
   <!-- Warning when sending to self. -->
   <string name="Send.containsAddress">Пунктом призначення є ваша власна адреса. Ви не можете відправити собі.</string>
   <!-- Could not create transaction alert title -->
@@ -395,9 +395,9 @@
   <!-- Payee identity not certified alert title. -->
   <string name="Send.identityNotCertified">Особа одержувача не засвідчена.</string>
   <!-- Invalid address alert message -->
-  <string name="Send.invalidAddressMessage">Адреса призначення не є дійсною адресою Litecoin.</string>
+  <string name="Send.invalidAddressMessage">Адреса призначення не є дійсною адресою Aetheris.</string>
   <!-- Invalid address on pasteboard message -->
-  <string name="Send.invalidAddressOnPasteboard">Pasteboard не містить дійсної адреси Litecoin.</string>
+  <string name="Send.invalidAddressOnPasteboard">Pasteboard не містить дійсної адреси Aetheris.</string>
   <!-- Invalid address alert title -->
   <string name="Send.invalidAddressTitle">Недійсна адреса</string>
   <!-- Is rescanning error message -->
@@ -421,7 +421,7 @@
   <!-- Send screen title (as in "this is the screen for sending money") -->
   <string name="Send.title">Надіслати</string>
   <!-- Send money to label -->
-  <string name="Send.toLabel">Введіть адресу Litecoin</string>
+  <string name="Send.toLabel">Введіть адресу Aetheris</string>
   <!-- Enter to match domain name to LTC Address -->
   <string name="Send.UnstoppableDomains.placeholder">Введіть домен .crypto, .wallet, .zil, .nft, .blockchain,\n.bitcoin, .coin, .888, .dao або .x.</string>
   <!-- Or -->
@@ -432,7 +432,7 @@
   <string name="Send.UnstoppableDomains.domainResolved">Ваша адреса була вирішена!</string>
 
   <!-- Address already used alert message - first part -->
-  <string name="Send.UsedAddress.firstLine">Адреси Litecoin призначені лише для одноразового використання.</string>
+  <string name="Send.UsedAddress.firstLine">Адреси Aetheris призначені лише для одноразового використання.</string>
   <!-- Address already used alert message - second part -->
   <string name="Send.UsedAddress.secondLIne">Повторне використання знижує конфіденційність як для вас, так і для одержувача і може призвести до втрати, якщо одержувач безпосередньо не контролює адресу.</string>
   <!-- Address already used alert title -->
@@ -446,7 +446,7 @@
   <!-- Join Early access label -->
   <string name="Settings.earlyAccess">Приєднуйтесь до раннього доступу</string>
   <!-- Are you enjoying loaf alert message body -->
-  <string name="Settings.enjoying">Вам подобається Litewallet?</string>
+  <string name="Settings.enjoying">Вам подобається Aetheris Wallet?</string>
   <!-- Import wallet label -->
   <string name="Settings.importTitle">Імпорт гаманця</string>
   <!-- Manage settings section header -->
@@ -470,7 +470,7 @@
   <!-- Start or recover another wallet menu label. -->
   <string name="Settings.wipe">Запустити/Відновити інший гаманець</string>
   <!-- Share data view body -->
-  <string name="ShareData.body">Допоможіть покращити Litewallet, поділившись з нами своїми анонімними даними. Це не включає фінансову інформацію. Ми поважаємо вашу фінансову конфіденційність.</string>
+  <string name="ShareData.body">Допоможіть покращити Aetheris Wallet, поділившись з нами своїми анонімними даними. Це не включає фінансову інформацію. Ми поважаємо вашу фінансову конфіденційність.</string>
   <!-- Share data header -->
   <string name="ShareData.header">Поділитися даними?</string>
   <!-- Share data switch label. -->
@@ -478,13 +478,13 @@
   <!-- button label -->
   <string name="StartPaperPhrase.againButtonTitle">Знову запишіть паперовий ключ</string>
   <!-- Paper key explanation text. -->
-  <string name="StartPaperPhrase.body">Ваш паперовий ключ – це єдиний спосіб відновити Litewallet, якщо ваш телефон втрачено, вкрадено, зламано чи оновлено.\n\nМи покажемо вам список слів, які потрібно записати на аркуші паперу та зберегти в безпеці.</string>
+  <string name="StartPaperPhrase.body">Ваш паперовий ключ – це єдиний спосіб відновити Aetheris Wallet, якщо ваш телефон втрачено, вкрадено, зламано чи оновлено.\n\nМи покажемо вам список слів, які потрібно записати на аркуші паперу та зберегти в безпеці.</string>
   <!-- button label -->
   <string name="StartPaperPhrase.buttonTitle">Запишіть паперовий ключ</string>
   <!-- Argument is date -->
   <string name="StartPaperPhrase.date">Ви востаннє записали свій паперовий ключ %1$s</string>
   <!-- Start view message -->
-  <string name="StartViewController.message">Найбезпечніший і найбезпечніший спосіб використання Litecoin.</string>
+  <string name="StartViewController.message">Найбезпечніший і найбезпечніший спосіб використання Aetheris.</string>
   <!-- Syncing view connectiong state header text -->
   <string name="SyncingView.connecting">Підключення</string>
   <!-- Syncing view header text -->
@@ -510,13 +510,13 @@
   <!-- Fingerprint Is Not Setup -->
   <string name="TouchIdSettings.disabledWarning.title.android">Аутентифікація за відбитком пальця не ввімкнена</string>
   <!-- Touch Id screen label -->
-  <string name="TouchIdSettings.label">Використовуйте відбиток пальця, щоб розблокувати свій Litewallet і надсилати гроші до встановленого ліміту.</string>
+  <string name="TouchIdSettings.label">Використовуйте відбиток пальця, щоб розблокувати свій Aetheris Wallet і надсилати гроші до встановленого ліміту.</string>
   <!-- Link Text (see TouchIdSettings.customizeText) -->
   <string name="TouchIdSettings.linkText">Екран ліміту витрат Touch ID</string>
   <!-- Spending Limit: b100,000 ($100) -->
   <string name="TouchIdSettings.spendingLimit">Spending limit: %1$s (%2$s)</string>
   <!-- Touch id switch label. -->
-  <string name="TouchIdSettings.switchLabel">Увімкнути Touch ID для Litewallet</string>
+  <string name="TouchIdSettings.switchLabel">Увімкнути Touch ID для Aetheris Wallet</string>
   <!-- Enable fingerprint for this wallet called Litewallet -->
   <string name="TouchIdSettings.switchLabel.android">Увімкнути аутентифікацію за відбитками пальців</string>
   <!-- Touch ID settings view title -->
@@ -593,7 +593,7 @@
   <!-- "Sent [$5] to [address]" => This is the "to [address]" part. -->
   <string name="TransactionDetails.to">до %1$s</string>
   <!-- Transaction ID header -->
-  <string name="TransactionDetails.txHashHeader">Ідентифікатор транзакції Litecoin</string>
+  <string name="TransactionDetails.txHashHeader">Ідентифікатор транзакції Aetheris</string>
   <!-- (this transaction was) Received at this address: -->
   <string name="TransactionDirection.address">Отримано за цією адресою</string>
   <!-- (this transaction was) Sent to this address: -->
@@ -611,7 +611,7 @@
   <!-- Instruction to touch the sensor for fingerprint authentication -->
   <string name="UnlockScreen.touchIdInstructions.android">Сенсор дотику</string>
   <!-- TouchID prompt text -->
-  <string name="UnlockScreen.touchIdPrompt">Розблокуйте свій Litewallet.</string>
+  <string name="UnlockScreen.touchIdPrompt">Розблокуйте свій Aetheris Wallet.</string>
   <!-- Device authentication body -->
   <string name="UnlockScreen.touchIdPrompt.android">Щоб продовжити, розблокуйте свій пристрій Android.</string>
   <!-- Unlock with TouchID accessibility label -->
@@ -624,9 +624,9 @@
   <string name="UnlockScreen.forgetSeedPhraseOrPIN">Забули пароль або PIN-код?</string>
   <string name="UnlockScreen.unlocked">Гаманець розблоковано</string>
   <!-- Update PIN caption text -->
-  <string name="UpdatePin.caption">Запам’ятайте цей PIN-код. Якщо ви забудете його, ви не зможете отримати доступ до свого Litecoin.</string>
+  <string name="UpdatePin.caption">Запам’ятайте цей PIN-код. Якщо ви забудете його, ви не зможете отримати доступ до свого Aetheris.</string>
   <!-- PIN creation info. -->
-  <string name="UpdatePin.createInstruction">Ваш PIN-код буде використано для розблокування вашого Litewallet та надсилання грошей.</string>
+  <string name="UpdatePin.createInstruction">Ваш PIN-код буде використано для розблокування вашого Aetheris Wallet та надсилання грошей.</string>
   <!-- Update PIN title -->
   <string name="UpdatePin.createTitle">Встановити PIN-код</string>
   <!-- Update PIN title -->
@@ -657,7 +657,7 @@
   <string name="VerifyPin.title">Потрібний PIN-код</string>
   <!-- Authorize transaction with touch id message -->
   <!-- 'No wallet' warning for watch app -->
-  <string name="Watch.noWalletWarning">Відкрийте додаток Litewallet для iPhone, щоб налаштувати гаманець.</string>
+  <string name="Watch.noWalletWarning">Відкрийте додаток Aetheris Wallet для iPhone, щоб налаштувати гаманець.</string>
   <!-- Dismiss button label -->
   <string name="Webview.dismiss">Звільнити</string>
   <!-- Webview loading error message -->
@@ -665,9 +665,9 @@
   <!-- Updating webview message -->
   <string name="Webview.updating">Оновлення...</string>
   <!-- Welcome screen text. (?) will be replaced with the help icon users should look for. -->
-  <string name="Welcome.body">Litewallet щойно оновився! \nЯкщо вам потрібна допомога, знайдіть (?) у верхньому правому куті більшості екранів.</string>
+  <string name="Welcome.body">Aetheris Wallet щойно оновився! \nЯкщо вам потрібна допомога, знайдіть (?) у верхньому правому куті більшості екранів.</string>
   <!-- Top title of welcome screen -->
-  <string name="Welcome.title">Ласкаво просимо до Litewallet!</string>
+  <string name="Welcome.title">Ласкаво просимо до Aetheris Wallet!</string>
   <!-- Wipe wallet alert message -->
   <string name="WipeWallet.alertMessage">Ви впевнені, що хочете видалити цей гаманець?</string>
   <!-- Wipe wallet alert title -->
@@ -679,7 +679,7 @@
   <!-- Enter phrase to wipe wallet instruction. -->
   <string name="WipeWallet.instruction">Щоб запустити новий гаманець або відновити наявний гаманець, спочатку потрібно стерти гаманець, який зараз встановлено. Щоб продовжити, введіть паперовий ключ поточного гаманця.</string>
   <!-- Start wipe wallet view message -->
-  <string name="WipeWallet.startMessage">Запуск або відновлення іншого гаманця дає змогу отримати доступ до іншого Litewallet і керувати ним на цьому пристрої.</string>
+  <string name="WipeWallet.startMessage">Запуск або відновлення іншого гаманця дає змогу отримати доступ до іншого Aetheris Wallet і керувати ним на цьому пристрої.</string>
   <!-- Start wipe wallet view warning -->
   <string name="WipeWallet.startWarning">Ваш поточний гаманець буде видалено з цього пристрою. Якщо ви хочете відновити його в майбутньому, вам потрібно буде ввести свій паперовий ключ.</string>
   <!-- Wipe wallet navigation item title. -->
@@ -697,7 +697,7 @@
   <!-- 1 of 3 -->
   <string name="WritePaperPhrase.step">%1$d з %2$d</string>
 
-  <string name="Donate.title">Пожертвуйте до Litecoin Foundation (%1$s)</string>
+  <string name="Donate.title">Пожертвуйте до Aetheris Team (%1$s)</string>
 
   <string name="Confirmation.processingAndDonationTime">Час обробки: обробка цих трансакцій займе %1$s хвилин.</string>
   <string name="Confirmation.donateLabel">Сума пожертвування:</string>
@@ -709,17 +709,17 @@
 
   <!--Buy center - partners-->
 
-    <string name="BuyCenter.moonpay.FinancialDetails">"• Купуйте LTC багатьма фіатними парами\n• Сплачуйте кількома способами\n• Глобальний постачальник платежів"</string>
+    <string name="BuyCenter.moonpay.FinancialDetails">"• Купуйте AETH багатьма фіатними парами\n• Сплачуйте кількома способами\n• Глобальний постачальник платежів"</string>
 
   <string name="BottomNavItem.History.title">Історія</string>
 
     <!-- Balance -->
   <string name="ManageWallet.balance">Баланс</string>
-  <string name="Login.currentLtcPrice">Поточне значення LTC в %1$s</string>
+  <string name="Login.currentAETHPrice">Поточне значення AETH в %1$s</string>
   <string name="Settings.languages">Мови</string>
   <string name="Settings.ChangeLanguage.alertMessage">Dili Ukraynaca olarak değiştirmek istediğinizden emin misiniz?</string>
   <string name="Prompts.NoScreenLock.body.android">Для захисту вашого гаманця необхідне блокування екрана пристрою. Перейдіть до «Налаштування» &gt; \"Безпека\" &gt; «Блокування екрана» та увімкніть, щоб продовжити.</string>
-  <string name="Send.cameraUnavailabeMessage.android">Дозволити доступ до камери в \"Налаштуваннях\" &gt; \"Програми\" &gt; \\Litewallet\" &gt; \"Дозволи\"</string>
+  <string name="Send.cameraUnavailabeMessage.android">Дозволити доступ до камери в \"Налаштуваннях\" &gt; \"Програми\" &gt; \\Aetheris Wallet\" &gt; \"Дозволи\"</string>
   <string name="Alerts.copiedAddressesSubheader">Усі адреси гаманців успішно скопійовано.</string>
   <string name="UnlockScreen.touchIdTitle.android">Потрібна автентифікація</string>
   <string name="VerifyPin.touchIdMessage">Авторизуйте цю трансакцію</string>
@@ -727,17 +727,17 @@
   <string name="Donate.title.confirmation">Підтвердити пожертвування</string>
   <string name="TransactionDetails.blockHeightLabel">Підтверджено в блоку</string>
   <string name="NodeSelector.connected">Підключено</string>
-  <string name="SecurityCenter.touchIdDescription">Зручно розблокуйте свій Litewallet і надсилайте гроші до встановленого ліміту.</string>
+  <string name="SecurityCenter.touchIdDescription">Зручно розблокуйте свій Aetheris Wallet і надсилайте гроші до встановленого ліміту.</string>
   <string name="Receive.copied">Скопійовано в буфер обміну.</string>
   <string name="URLHandling.copy">Копія</string>
   <string name="URLHandling.addressListAlertTitle">Копіювати адреси гаманця</string>
   <string name="BuyCenter.bitrefill.Title">Bitrefill</string>
   <string name="BuyCenter.bitrefill.FinancialDetails">Купуйте подарункові картки\n• Поповнюйте передплачені телефони\n• Steam, Amazon, Hotels.com\n• Працює в 170 країнах</string>
-  <string name="Donate.Dialog.title">"\tЗробіть пожертву Litecoin Foundation "</string>
-  <string name="Donate.Dialog.message">"\tМи цінуємо вашу пожертву Litecoin Foundation. Пожертви є остаточними і не підлягають поверненню. Дякуємо за вашу постійну підтримку. "</string>
+  <string name="Donate.Dialog.title">"\tЗробіть пожертву Aetheris Team "</string>
+  <string name="Donate.Dialog.message">"\tМи цінуємо вашу пожертву Aetheris Team. Пожертви є остаточними і не підлягають поверненню. Дякуємо за вашу постійну підтримку. "</string>
   <string name="Donate.Dialog.Positive.text">Пожертвуйте</string>
   <string name="Donate.Dialog.Negative.text">Скасувати</string>
-  <string name="Donate.toThe.LWTeam">Пожертвуйте: Litewallet Infrastructure</string>
+  <string name="Donate.toThe.LWTeam">Пожертвуйте: Aetheris Wallet Infrastructure</string>
   <string name="show_seed_label">Показати</string>
   <string name="settings_show_seed">Покажи мою початкову фразу</string>
   <string name="sync_preferences">Налаштування синхронізації: %1$s помилкові спрацьовування</string>
@@ -749,7 +749,7 @@
   <!-- Announce Updates View -->
   <string name="Announce.title">Не проґавте нічого!</string>
   <string name="Announce.close">Закрити</string>
-  <string name="Announce.description">Підпишіться, щоб дізнаватися про оновлення та конкурси від команди Litewallet! Підписуйтесь на сповіщення, щоб отримувати актуальні новини, ціни та інформацію про ринок!</string>
+  <string name="Announce.description">Підпишіться, щоб дізнаватися про оновлення та конкурси від команди Aetheris Wallet! Підписуйтесь на сповіщення, щоб отримувати актуальні новини, ціни та інформацію про ринок!</string>
   <string name="Announce.no_thanks">Ні, дякую!</string>
     <string name="Fees.Service">Сервіс</string>
     <string name="Network.feeLabel">Мережа</string>

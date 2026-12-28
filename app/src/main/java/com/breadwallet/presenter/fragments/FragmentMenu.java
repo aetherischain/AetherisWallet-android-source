@@ -120,10 +120,31 @@ public class FragmentMenu extends Fragment {
             )
         );
 
+        /* Block Explorer */
+        itemList.add(
+            new BRMenuItem(
+                getString(R.string.MenuButton_blockExplorer),
+                R.drawable.ic_search_gray_24dp,
+                v -> {
+                    Activity app = getActivity();
+                    closeMenu();
+                    if (app != null) {
+                        CustomTabsIntent.Builder builder =
+                            new CustomTabsIntent.Builder();
+                        CustomTabsIntent customTabsIntent = builder.build();
+                        customTabsIntent.launchUrl(
+                            app,
+                            Uri.parse(BRConstants.BLOCK_EXPLORER_HOME_URL)
+                        );
+                    }
+                }
+            )
+        );
+
         /* Terminal */
         itemList.add(
             new BRMenuItem(
-                "Terminal",
+                getString(R.string.MenuButton_terminal),
                 R.drawable.ic_nav_history, // Using a generic icon for now, or find a better one
                 v -> {
                     closeMenu();

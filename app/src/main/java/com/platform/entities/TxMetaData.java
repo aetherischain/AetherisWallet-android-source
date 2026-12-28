@@ -1,6 +1,9 @@
 package com.platform.entities;
 
-public class TxMetaData {
+import java.io.Serializable;
+
+public class TxMetaData implements Serializable {
+    private static final long serialVersionUID = 1L;
 
     /**
      * Key: “txn-<txHash>”

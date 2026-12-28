@@ -5,9 +5,13 @@
 #include "BRBIP39Mnemonic.h"
 #include "BRBase58.h"
 #include <assert.h>
+#include <stdlib.h>
 #include <BRBIP38Key.h>
 #include <BRInt.h>
 #include <BRTransaction.h>
+#include "BRAddress.h"
+#include "BRBIP32Sequence.h"
+#include "BRCrypto.h"
 
 static JavaVM *_jvmW;
 BRWallet *_wallet;
@@ -47,6 +51,7 @@ void callback(void *info, int error) {
     JNIEnv *env = getEnv();
 
     if (!env || _walletManagerClass == NULL) return;
+    if ((*env)->PushLocalFrame(env, 16) < 0) return;
 
     jmethodID mid = (*env)->GetStaticMethodID(env, _walletManagerClass, "publishCallback",
                                               "(Ljava/lang/String;I[B)V");
@@ -59,11 +64,13 @@ void callback(void *info, int error) {
     }
     UInt256 txid = tx->txHash;
     jbyteArray JtxHash = (*env)->NewByteArray(env, sizeof(txid));
-    (*env)->SetByteArrayRegion(env, JtxHash, 0, (jsize) sizeof(txid), (jbyte *) txid.u8);
-
-    (*env)->CallStaticVoidMethod(env, _walletManagerClass, mid,
-                                 (*env)->NewStringUTF(env, strerror(error)),
-                                 error, JtxHash);
+    jstring jErrStr = (*env)->NewStringUTF(env, strerror(error));
+    if (JtxHash && !(*env)->ExceptionCheck(env)) {
+        (*env)->SetByteArrayRegion(env, JtxHash, 0, (jsize) sizeof(txid), (jbyte *) txid.u8);
+        if (mid) (*env)->CallStaticVoidMethod(env, _walletManagerClass, mid, jErrStr, error, JtxHash);
+    }
+    if ((*env)->ExceptionCheck(env)) (*env)->ExceptionClear(env);
+    (*env)->PopLocalFrame(env, NULL);
 }
 
 static void balanceChanged(void *info, uint64_t balance) {
@@ -71,11 +78,14 @@ static void balanceChanged(void *info, uint64_t balance) {
     JNIEnv *env = getEnv();
 
     if (!env || _walletManagerClass == NULL) return;
+    if ((*env)->PushLocalFrame(env, 8) < 0) return;
 
     jmethodID mid = (*env)->GetStaticMethodID(env, _walletManagerClass, "onBalanceChanged", "(J)V");
-
-    //call java methods
-    (*env)->CallStaticVoidMethod(env, _walletManagerClass, mid, balance);
+    if (mid && !(*env)->ExceptionCheck(env)) {
+        (*env)->CallStaticVoidMethod(env, _walletManagerClass, mid, balance);
+    }
+    if ((*env)->ExceptionCheck(env)) (*env)->ExceptionClear(env);
+    (*env)->PopLocalFrame(env, NULL);
 }
 
 static void txAdded(void *info, BRTransaction *tx) {
@@ -85,21 +95,16 @@ static void txAdded(void *info, BRTransaction *tx) {
     JNIEnv *env = getEnv();
 
     if (!env || _walletManagerClass == NULL) return;
+    if ((*env)->PushLocalFrame(env, 16) < 0) return;
 
     jmethodID mid = (*env)->GetStaticMethodID(env, _walletManagerClass, "onTxAdded",
                                               "([BIJJLjava/lang/String;)V");
-
-    //call java methods
-//    __android_log_print(ANDROID_LOG_ERROR, "Message from C: ",
-//                        "BRPeerManagerLastBlockHeight(): %d tx->timestamp: %d",
-//                        tx->blockHeight, tx->timestamp);
 
     uint8_t buf[BRTransactionSerialize(tx, NULL, 0)];
     size_t len = BRTransactionSerialize(tx, buf, sizeof(buf));
     uint64_t fee = (BRWalletFeeForTx(_wallet, tx) == -1) ? 0 : BRWalletFeeForTx(_wallet, tx);
     jlong amount;
 
-//    __android_log_print(ANDROID_LOG_ERROR, "Message from C: ", "fee: %d", (int)fee);
     if (BRWalletAmountSentByTx(_wallet, tx) == 0) {
         amount = (jlong) BRWalletAmountReceivedFromTx(_wallet, tx);
     } else {
@@ -109,17 +114,19 @@ static void txAdded(void *info, BRTransaction *tx) {
     }
 
     jbyteArray result = (*env)->NewByteArray(env, (jsize) len);
-
-    (*env)->SetByteArrayRegion(env, result, 0, (jsize) len, (jbyte *) buf);
-
-    UInt256 transactionHash = tx->txHash;
-    const char *strHash = u256hex(transactionHash);
-    jstring jstrHash = (*env)->NewStringUTF(env, strHash);
-
-    (*env)->CallStaticVoidMethod(env, _walletManagerClass, mid, result, (jint) tx->blockHeight,
-                                 (jlong) tx->timestamp,
-                                 (jlong) amount, jstrHash);
-    (*env)->DeleteLocalRef(env, jstrHash);
+    if (result && !(*env)->ExceptionCheck(env)) {
+        (*env)->SetByteArrayRegion(env, result, 0, (jsize) len, (jbyte *) buf);
+        UInt256 transactionHash = tx->txHash;
+        const char *strHash = u256hex(transactionHash);
+        jstring jstrHash = (*env)->NewStringUTF(env, strHash);
+        if (jstrHash && mid && !(*env)->ExceptionCheck(env)) {
+            (*env)->CallStaticVoidMethod(env, _walletManagerClass, mid, result, (jint) tx->blockHeight,
+                                         (jlong) tx->timestamp,
+                                         (jlong) amount, jstrHash);
+        }
+    }
+    if ((*env)->ExceptionCheck(env)) (*env)->ExceptionClear(env);
+    (*env)->PopLocalFrame(env, NULL);
 }
 
 static void txUpdated(void *info, const UInt256 txHashes[], size_t count, uint32_t blockHeight,
@@ -130,6 +137,7 @@ static void txUpdated(void *info, const UInt256 txHashes[], size_t count, uint32
     JNIEnv *env = getEnv();
 
     if (!env || _walletManagerClass == NULL) return;
+    if ((*env)->PushLocalFrame(env, 16) < 0) return;
 
     jmethodID mid = (*env)->GetStaticMethodID(env, _walletManagerClass, "onTxUpdated",
                                               "(Ljava/lang/String;II)V");
@@ -137,11 +145,15 @@ static void txUpdated(void *info, const UInt256 txHashes[], size_t count, uint32
     for (size_t i = 0; i < count; i++) {
         const char *strHash = u256hex(txHashes[i]);
         jstring JstrHash = (*env)->NewStringUTF(env, strHash);
-
-        (*env)->CallStaticVoidMethod(env, _walletManagerClass, mid, JstrHash, (jint) blockHeight,
-                                     (jint) timestamp);
-        (*env)->DeleteLocalRef(env, JstrHash);
+        if (JstrHash && mid && !(*env)->ExceptionCheck(env)) {
+            (*env)->CallStaticVoidMethod(env, _walletManagerClass, mid, JstrHash, (jint) blockHeight,
+                                         (jint) timestamp);
+        }
+        if (JstrHash) (*env)->DeleteLocalRef(env, JstrHash);
+        if ((*env)->ExceptionCheck(env)) break;
     }
+    if ((*env)->ExceptionCheck(env)) (*env)->ExceptionClear(env);
+    (*env)->PopLocalFrame(env, NULL);
 }
 
 static void txDeleted(void *info, UInt256 txHash, int notifyUser, int recommendRescan) {
@@ -151,14 +163,18 @@ static void txDeleted(void *info, UInt256 txHash, int notifyUser, int recommendR
     JNIEnv *env = getEnv();
 
     if (!env || _walletManagerClass == NULL) return;
+    if ((*env)->PushLocalFrame(env, 16) < 0) return;
 
     const char *strHash = u256hex(txHash);
-
-    //create class
     jmethodID mid = (*env)->GetStaticMethodID(env, _walletManagerClass, "onTxDeleted",
                                               "(Ljava/lang/String;II)V");
-//    //call java methods
-    (*env)->CallStaticVoidMethod(env, _walletManagerClass, mid, (*env)->NewStringUTF(env, strHash));
+    jstring jHash = (*env)->NewStringUTF(env, strHash);
+    if (jHash && mid && !(*env)->ExceptionCheck(env)) {
+        (*env)->CallStaticVoidMethod(env, _walletManagerClass, mid, jHash,
+                                     (jint) notifyUser, (jint) recommendRescan);
+    }
+    if ((*env)->ExceptionCheck(env)) (*env)->ExceptionClear(env);
+    (*env)->PopLocalFrame(env, NULL);
 }
 
 
@@ -207,10 +223,15 @@ Java_com_breadwallet_wallet_BRWalletManager_createWallet(JNIEnv *env, jobject th
     jclass peerManagerCLass = (*env)->FindClass(env, "com/breadwallet/wallet/BRWalletManager");
     _walletManagerClass = (jclass) (*env)->NewGlobalRef(env, (jobject) peerManagerCLass);
 
-    if (_wallet) return;
+    if (_wallet) {
+        (*env)->DeleteLocalRef(env, peerManagerCLass);
+        return;
+    }
 
     jbyte *pubKeyBytes = (*env)->GetByteArrayElements(env, bytePubKey, 0);
     BRMasterPubKey pubKey = *(BRMasterPubKey *) pubKeyBytes;
+    (*env)->ReleaseByteArrayElements(env, bytePubKey, pubKeyBytes, JNI_ABORT);
+    (*env)->DeleteLocalRef(env, peerManagerCLass);
 
     if (rs != JNI_OK) {
         __android_log_print(ANDROID_LOG_ERROR, "Message from C: ",
@@ -264,6 +285,7 @@ Java_com_breadwallet_wallet_BRWalletManager_getMasterPubKey(JNIEnv *env, jobject
     UInt512 key = UINT512_ZERO;
     char *charPhrase = (char *) bytePhrase;
     BRBIP39DeriveKey(key.u8, charPhrase, NULL);
+    (*env)->ReleaseByteArrayElements(env, phrase, bytePhrase, JNI_ABORT);
     BRMasterPubKey pubKey = BRBIP32MasterPubKey(key.u8, sizeof(key));
     size_t pubKeySize = sizeof(pubKey);
     jbyte *pubKeyBytes = (jbyte *) &pubKey;
@@ -289,6 +311,7 @@ Java_com_breadwallet_wallet_BRWalletManager_putTransaction(JNIEnv *env, jobject 
     if (!byteTx) return;
 
     BRTransaction *tmpTx = BRTransactionParse((uint8_t *) byteTx, (size_t) txLength);
+    (*env)->ReleaseByteArrayElements(env, transaction, byteTx, JNI_ABORT);
 
     assert(tmpTx != NULL);
     if (!tmpTx) return;
@@ -326,25 +349,38 @@ JNIEXPORT jobjectArray JNICALL Java_com_breadwallet_wallet_BRWalletManager_getTr
         JNIEnv *env, jobject thiz) {
     __android_log_print(ANDROID_LOG_DEBUG, "Message from C: ", "getTransactions");
     if (!_wallet) return NULL;
-    if (BRWalletTransactions(_wallet, NULL, 0) == 0) return NULL;
-    //Retrieve the txs array
-
     size_t txCount = BRWalletTransactions(_wallet, NULL, 0);
-    BRTransaction **transactions_sqlite = calloc(BRWalletTransactions(_wallet, NULL, 0),
-                                                 sizeof(BRTransaction *));
+    if (txCount == 0) return NULL;
+
+    BRTransaction **transactions_sqlite = calloc(txCount, sizeof(BRTransaction *));
+    if (!transactions_sqlite) return NULL;
 
     txCount = BRWalletTransactions(_wallet, transactions_sqlite, txCount);
 
-    //Find the class and populate the array of objects of this class
     jclass txClass = (*env)->FindClass(env, "com/breadwallet/presenter/entities/TxItem");
+    jclass stringClass = (*env)->FindClass(env, "java/lang/String");
+    if (!txClass || !stringClass || (*env)->ExceptionCheck(env)) {
+        free(transactions_sqlite);
+        return NULL;
+    }
+
     jobjectArray txObjects = (*env)->NewObjectArray(env, (jsize) txCount, txClass, 0);
-    jobjectArray globalTxs = (*env)->NewGlobalRef(env, txObjects);
     jmethodID txObjMid = (*env)->GetMethodID(env, txClass, "<init>",
                                              "(JI[BLjava/lang/String;JJJ[Ljava/lang/String;[Ljava/lang/String;JI[JZ)V");
-    jclass stringClass = (*env)->FindClass(env, "java/lang/String");
+    if (!txObjects || !txObjMid || (*env)->ExceptionCheck(env)) {
+        free(transactions_sqlite);
+        (*env)->DeleteLocalRef(env, txClass);
+        (*env)->DeleteLocalRef(env, stringClass);
+        return NULL;
+    }
 
-    for (int i = 0; i < txCount; i++) {
-        if (!_wallet) return NULL;
+    for (size_t i = 0; i < txCount; i++) {
+        if (!_wallet || (*env)->ExceptionCheck(env)) {
+            free(transactions_sqlite);
+            (*env)->DeleteLocalRef(env, txClass);
+            (*env)->DeleteLocalRef(env, stringClass);
+            return NULL;
+        }
         BRTransaction *tempTx = transactions_sqlite[i];
         jboolean isValid = (jboolean) ((BRWalletTransactionIsValid(_wallet, tempTx) == 1) ? JNI_TRUE
                                                                                           : JNI_FALSE);
@@ -353,11 +389,17 @@ JNIEXPORT jobjectArray JNICALL Java_com_breadwallet_wallet_BRWalletManager_getTr
         jint JtxSize = (jint) BRTransactionSize(tempTx);
         UInt256 txid = tempTx->txHash;
         jbyteArray JtxHash = (*env)->NewByteArray(env, sizeof(txid));
-        (*env)->SetByteArrayRegion(env, JtxHash, 0, (jsize) sizeof(txid), (jbyte *) txid.u8);
-
         UInt256 reversedHash = UInt256Reverse((txid));
-
         jstring txReversed = (*env)->NewStringUTF(env, u256hex(reversedHash));
+        if (!JtxHash || !txReversed || (*env)->ExceptionCheck(env)) {
+            if (JtxHash) (*env)->DeleteLocalRef(env, JtxHash);
+            if (txReversed) (*env)->DeleteLocalRef(env, txReversed);
+            free(transactions_sqlite);
+            (*env)->DeleteLocalRef(env, txClass);
+            (*env)->DeleteLocalRef(env, stringClass);
+            return NULL;
+        }
+        (*env)->SetByteArrayRegion(env, JtxHash, 0, (jsize) sizeof(txid), (jbyte *) txid.u8);
 
         jlong Jsent = (jlong) BRWalletAmountSentByTx(_wallet, tempTx);
         jlong Jreceived = (jlong) BRWalletAmountReceivedFromTx(_wallet, tempTx);
@@ -365,22 +407,31 @@ JNIEXPORT jobjectArray JNICALL Java_com_breadwallet_wallet_BRWalletManager_getTr
         int outCountTemp = (int) tempTx->outCount;
         jlongArray JoutAmounts = (*env)->NewLongArray(env, outCountTemp);
         jobjectArray JtoAddresses = (*env)->NewObjectArray(env, outCountTemp, stringClass, 0);
+        int inCountTemp = (int) tempTx->inCount;
+        jobjectArray JfromAddresses = (*env)->NewObjectArray(env, inCountTemp, stringClass, 0);
+        if (!JoutAmounts || !JtoAddresses || !JfromAddresses || (*env)->ExceptionCheck(env)) {
+            if (JoutAmounts) (*env)->DeleteLocalRef(env, JoutAmounts);
+            if (JtoAddresses) (*env)->DeleteLocalRef(env, JtoAddresses);
+            if (JfromAddresses) (*env)->DeleteLocalRef(env, JfromAddresses);
+            (*env)->DeleteLocalRef(env, JtxHash);
+            (*env)->DeleteLocalRef(env, txReversed);
+            free(transactions_sqlite);
+            (*env)->DeleteLocalRef(env, txClass);
+            (*env)->DeleteLocalRef(env, stringClass);
+            return NULL;
+        }
 
         int outCountAfterFilter = 0;
-
         for (int j = 0; j < outCountTemp; j++) {
-            if (Jsent > 0) {
-                if (!BRWalletContainsAddress(_wallet, tempTx->outputs[j].address)) {
-                    jstring str = (*env)->NewStringUTF(env,
-                                                       tempTx->outputs[j].address);
-                    (*env)->SetObjectArrayElement(env, JtoAddresses, outCountAfterFilter, str);
-                    (*env)->SetLongArrayRegion(env, JoutAmounts, outCountAfterFilter++, 1,
-                                               (const jlong *) &tempTx->outputs[j].amount);
-                    (*env)->DeleteLocalRef(env, str);
-                }
-
-            } else if (BRWalletContainsAddress(_wallet, tempTx->outputs[j].address)) {
+            int shouldInclude = (Jsent > 0)
+                ? !BRWalletContainsAddress(_wallet, tempTx->outputs[j].address)
+                : BRWalletContainsAddress(_wallet, tempTx->outputs[j].address);
+            if (shouldInclude) {
                 jstring str = (*env)->NewStringUTF(env, tempTx->outputs[j].address);
+                if (!str || (*env)->ExceptionCheck(env)) {
+                    if (str) (*env)->DeleteLocalRef(env, str);
+                    break;
+                }
                 (*env)->SetObjectArrayElement(env, JtoAddresses, outCountAfterFilter, str);
                 (*env)->SetLongArrayRegion(env, JoutAmounts, outCountAfterFilter++, 1,
                                            (const jlong *) &tempTx->outputs[j].amount);
@@ -388,59 +439,59 @@ JNIEXPORT jobjectArray JNICALL Java_com_breadwallet_wallet_BRWalletManager_getTr
             }
         }
 
-        int inCountTemp = (int) transactions_sqlite[i]->inCount;
-        jobjectArray JfromAddresses = (*env)->NewObjectArray(env, inCountTemp, stringClass, 0);
-
         int inCountAfterFilter = 0;
-
         for (int j = 0; j < inCountTemp; j++) {
-            if (Jsent > 0) {
-                jstring str = (*env)->NewStringUTF(env, tempTx->inputs[j].address);
-
-                (*env)->SetObjectArrayElement(env, JfromAddresses, inCountAfterFilter++, str);
-                (*env)->DeleteLocalRef(env, str);
-            } else {
-                jstring str = (*env)->NewStringUTF(env, tempTx->inputs[j].address);
-
-                (*env)->SetObjectArrayElement(env, JfromAddresses, inCountAfterFilter++, str);
-                (*env)->DeleteLocalRef(env, str);
+            if ((*env)->ExceptionCheck(env)) break;
+            jstring str = (*env)->NewStringUTF(env, tempTx->inputs[j].address);
+            if (!str || (*env)->ExceptionCheck(env)) {
+                if (str) (*env)->DeleteLocalRef(env, str);
+                break;
             }
+            (*env)->SetObjectArrayElement(env, JfromAddresses, inCountAfterFilter++, str);
+            (*env)->DeleteLocalRef(env, str);
         }
 
         jlong JbalanceAfterTx = (jlong) BRWalletBalanceAfterTx(_wallet, tempTx);
-
-        jobject txObject = (*env)->NewObject(env,
-                                             txClass,
-                                             txObjMid,
-                                             JtimeStamp,
-                                             JblockHeight,
-                                             JtxHash,
-                                             txReversed,
-                                             Jsent,
-                                             Jreceived,
-                                             Jfee,
-                                             JtoAddresses,
-                                             JfromAddresses,
-                                             JbalanceAfterTx,
-                                             JtxSize,
-                                             JoutAmounts, isValid);
-
-        (*env)->SetObjectArrayElement(env, globalTxs, (jsize) (txCount - 1 - i), txObject);
-        (*env)->DeleteLocalRef(env, txObject);
+        jobject txObject = NULL;
+        if (!(*env)->ExceptionCheck(env)) {
+            txObject = (*env)->NewObject(env,
+                                         txClass,
+                                         txObjMid,
+                                         JtimeStamp,
+                                         JblockHeight,
+                                         JtxHash,
+                                         txReversed,
+                                         Jsent,
+                                         Jreceived,
+                                         Jfee,
+                                         JtoAddresses,
+                                         JfromAddresses,
+                                         JbalanceAfterTx,
+                                         JtxSize,
+                                         JoutAmounts, isValid);
+        }
+        if (txObject && !(*env)->ExceptionCheck(env)) {
+            (*env)->SetObjectArrayElement(env, txObjects, (jsize) (txCount - 1 - i), txObject);
+        }
+        if (txObject) (*env)->DeleteLocalRef(env, txObject);
         (*env)->DeleteLocalRef(env, JfromAddresses);
         (*env)->DeleteLocalRef(env, JtoAddresses);
         (*env)->DeleteLocalRef(env, JoutAmounts);
         (*env)->DeleteLocalRef(env, JtxHash);
         (*env)->DeleteLocalRef(env, txReversed);
 
+        if ((*env)->ExceptionCheck(env)) {
+            free(transactions_sqlite);
+            (*env)->DeleteLocalRef(env, txClass);
+            (*env)->DeleteLocalRef(env, stringClass);
+            return NULL;
+        }
     }
 
-    if (transactions_sqlite) {
-        free(transactions_sqlite);
-        transactions_sqlite = NULL;
-    }
-
-    return globalTxs;
+    free(transactions_sqlite);
+    (*env)->DeleteLocalRef(env, txClass);
+    (*env)->DeleteLocalRef(env, stringClass);
+    return txObjects;
 }
 
 JNIEXPORT jboolean JNICALL
@@ -512,6 +563,7 @@ Java_com_breadwallet_wallet_BRWalletManager_feeForTransaction(JNIEnv *env, jobje
     if (!_wallet) return 0;
     const char *rawAddress = (*env)->GetStringUTFChars(env, address, NULL);
     BRTransaction *tx = BRWalletCreateTransaction(_wallet, (uint64_t) amount, rawAddress);
+    (*env)->ReleaseStringUTFChars(env, address, rawAddress);
     if (!tx) return 0;
     return (jint) BRWalletFeeForTx(_wallet, tx);
 }
@@ -533,6 +585,7 @@ Java_com_breadwallet_wallet_BRWalletManager_tryTransaction(JNIEnv *env, jobject 
 
     const char *rawAddress = (*env)->GetStringUTFChars(env, jAddress, NULL);
     BRTransaction *tx = BRWalletCreateTransaction(_wallet, (uint64_t) jAmount, rawAddress);
+    (*env)->ReleaseStringUTFChars(env, jAddress, rawAddress);
 
     if (!tx) return NULL;
 
@@ -551,30 +604,10 @@ Java_com_breadwallet_wallet_BRWalletManager_tryTransaction(JNIEnv *env, jobject 
 JNIEXPORT jbyteArray JNICALL
 Java_com_breadwallet_wallet_BRWalletManager_tryStakingTransaction(JNIEnv *env, jobject obj,
                                                                   jstring jOwnerAddress, jstring jStakerAddress, jlong jAmount) {
-    __android_log_print(ANDROID_LOG_DEBUG, "Message from C: ", "tryStakingTransaction");
-    if (!_wallet) return NULL;
-
-    const char *ownerAddress = (*env)->GetStringUTFChars(env, jOwnerAddress, NULL);
-    const char *stakerAddress = (*env)->GetStringUTFChars(env, jStakerAddress, NULL);
-
-    BRTransaction *tx = BRWalletCreateStakingTransaction(_wallet, (uint64_t) jAmount, ownerAddress, stakerAddress);
-
-    (*env)->ReleaseStringUTFChars(env, jOwnerAddress, ownerAddress);
-    (*env)->ReleaseStringUTFChars(env, jStakerAddress, stakerAddress);
-
-    if (!tx) return NULL;
-
-    size_t len = BRTransactionSerialize(tx, NULL, 0);
-    uint8_t *buf = malloc(len);
-
-    len = BRTransactionSerialize(tx, buf, len);
-
-    jbyteArray result = (*env)->NewByteArray(env, (jsize) len);
-
-    (*env)->SetByteArrayRegion(env, result, 0, (jsize) len, (jbyte *) buf);
-    free(buf);
-    BRTransactionFree(tx);
-    return result;
+    // Disabled: Aetheris blockchain does not support OP_CHECKCOLDSTAKEVERIFY (0xd2).
+    // Staking uses standard TX_PUBKEYHASH transactions to the node staking address.
+    __android_log_print(ANDROID_LOG_WARN, "Message from C: ", "tryStakingTransaction disabled (unsupported opcode 0xd2)");
+    return NULL;
 }
 
 JNIEXPORT jboolean JNICALL Java_com_breadwallet_wallet_BRWalletManager_isCreated(JNIEnv *env,
@@ -592,6 +625,7 @@ Java_com_breadwallet_wallet_BRWalletManager_transactionIsVerified(JNIEnv *env, j
 
     const char *txHash = (*env)->GetStringUTFChars(env, jtxHash, NULL);
     UInt256 txHashResult = uint256(txHash);
+    (*env)->ReleaseStringUTFChars(env, jtxHash, txHash);
     BRTransaction *tx = BRWalletTransactionForHash(_wallet, txHashResult);
 
     if (!tx) return JNI_FALSE;
@@ -654,6 +688,9 @@ Java_com_breadwallet_wallet_BRWalletManager_validateRecoveryPhrase(JNIEnv *env, 
     int result = BRBIP39PhraseIsValid((const char **) wordList, str);
 
     (*env)->ReleaseStringUTFChars(env, jPhrase, str);
+    for (int i = 0; i < wordsCount; i++) {
+        free(wordList[i]);
+    }
 
     return (jboolean) (result ? JNI_TRUE : JNI_FALSE);
 }
@@ -666,6 +703,7 @@ Java_com_breadwallet_wallet_BRWalletManager_getFirstAddress(JNIEnv *env, jobject
     BRAddress address = BR_ADDRESS_NONE;
     jbyte *pubKeyBytes = (*env)->GetByteArrayElements(env, bytePubKey, 0);
     BRMasterPubKey mpk = *(BRMasterPubKey *) pubKeyBytes;
+    (*env)->ReleaseByteArrayElements(env, bytePubKey, pubKeyBytes, JNI_ABORT);
     uint8_t pubKey[33];
     BRKey key;
 
@@ -685,6 +723,7 @@ Java_com_breadwallet_wallet_BRWalletManager_publishSerializedTransaction(JNIEnv 
     int txLength = (*env)->GetArrayLength(env, serializedTransaction);
     jbyte *byteTx = (*env)->GetByteArrayElements(env, serializedTransaction, 0);
     BRTransaction *tmpTx = BRTransactionParse((uint8_t *) byteTx, (size_t) txLength);
+    (*env)->ReleaseByteArrayElements(env, serializedTransaction, byteTx, JNI_ABORT);
 
     if (!tmpTx) return NULL;
 
@@ -692,6 +731,7 @@ Java_com_breadwallet_wallet_BRWalletManager_publishSerializedTransaction(JNIEnv 
     UInt512 key = UINT512_ZERO;
     char *charPhrase = (char *) bytePhrase;
     BRBIP39DeriveKey(key.u8, charPhrase, NULL);
+    (*env)->ReleaseByteArrayElements(env, phrase, bytePhrase, JNI_ABORT);
 
     size_t seedSize = sizeof(key);
 
@@ -760,6 +800,7 @@ Java_com_breadwallet_wallet_BRWalletManager_getAddressFromPrivKey(JNIEnv *env, j
     BRAddress addr;
 
     BRKeySetPrivKey(&key, rawPrivKey);
+    (*env)->ReleaseStringUTFChars(env, privKey, rawPrivKey);
     BRKeyAddress(&key, addr.s, sizeof(addr));
 
     jstring result = (*env)->NewStringUTF(env, addr.s);
@@ -776,6 +817,8 @@ Java_com_breadwallet_wallet_BRWalletManager_decryptBip38Key(JNIEnv *env, jobject
     const char *rawPrivKey = (*env)->GetStringUTFChars(env, privKey, NULL);
     const char *rawPass = (*env)->GetStringUTFChars(env, pass, NULL);
     int result = BRKeySetBIP38Key(&key, rawPrivKey, rawPass);
+    (*env)->ReleaseStringUTFChars(env, privKey, rawPrivKey);
+    (*env)->ReleaseStringUTFChars(env, pass, rawPass);
 
     if (result) {
         char pk[BRKeyPrivKey(&key, NULL, 0)];
@@ -815,6 +858,8 @@ Java_com_breadwallet_wallet_BRWalletManager_addInputToPrivKeyTx(JNIEnv *env, job
     BRTransactionAddInput(_privKeyTx, reversedHash, (uint32_t) vout, (uint64_t) amount,
                           (const uint8_t *) rawScript,
                           (size_t) scriptLength, NULL, 0, TXIN_SEQUENCE);
+    (*env)->ReleaseByteArrayElements(env, hash, rawHash, JNI_ABORT);
+    (*env)->ReleaseByteArrayElements(env, script, rawScript, JNI_ABORT);
 }
 
 JNIEXPORT jobject JNICALL Java_com_breadwallet_wallet_BRWalletManager_getPrivKeyObject(JNIEnv *env,
@@ -857,6 +902,7 @@ Java_com_breadwallet_wallet_BRWalletManager_confirmKeySweep(JNIEnv *env, jobject
     int txLength = (*env)->GetArrayLength(env, tx);
     jbyte *byteTx = (*env)->GetByteArrayElements(env, tx, 0);
     BRTransaction *tmpTx = BRTransactionParse((uint8_t *) byteTx, (size_t) txLength);
+    (*env)->ReleaseByteArrayElements(env, tx, byteTx, JNI_ABORT);
     assert(tmpTx);
     if (!tmpTx) return JNI_FALSE;
 
@@ -864,6 +910,7 @@ Java_com_breadwallet_wallet_BRWalletManager_confirmKeySweep(JNIEnv *env, jobject
     BRKey key;
 
     BRKeySetPrivKey(&key, rawString);
+    (*env)->ReleaseStringUTFChars(env, privKey, rawString);
     BRTransactionSign(tmpTx, 0, &key, 1);
     if (!tmpTx || !BRTransactionIsSigned(tmpTx)) return JNI_FALSE;
 
@@ -881,6 +928,7 @@ Java_com_breadwallet_wallet_BRWalletManager_reverseTxHash(JNIEnv *env, jobject t
 
     const char *rawString = (*env)->GetStringUTFChars(env, txHash, 0);
     UInt256 theHash = uint256(rawString);
+    (*env)->ReleaseStringUTFChars(env, txHash, rawString);
     UInt256 reversedHash = UInt256Reverse(theHash);
 
     return (*env)->NewStringUTF(env, u256hex(reversedHash));
@@ -891,15 +939,10 @@ Java_com_breadwallet_wallet_BRWalletManager_txHashToHex(JNIEnv *env, jobject thi
                                                         jbyteArray txHash) {
     __android_log_print(ANDROID_LOG_DEBUG, "Message from C: ", "txHashToHex");
 
-//    int hashLen = (*env)->GetArrayLength(env, txHash);
     jbyte *hash = (*env)->GetByteArrayElements(env, txHash, 0);
-
     UInt256 reversedHash = UInt256Reverse((*(UInt256 *) hash));
+    (*env)->ReleaseByteArrayElements(env, txHash, hash, JNI_ABORT);
 
-//    const char *rawString = (*env)->GetStringUTFChars(env, txHash, 0);
-//    UInt256 theHash = uint256(rawString);
-//    UInt256 reversedHash = UInt256Reverse(theHash);
-//
     return (*env)->NewStringUTF(env, u256hex(reversedHash));
 }
 
@@ -911,12 +954,10 @@ Java_com_breadwallet_wallet_BRWalletManager_txHashSha256Hex(JNIEnv *env, jobject
 
     const char *rawString = (*env)->GetStringUTFChars(env, txHash, 0);
     UInt256 theHash = uint256(rawString);
-//    UInt256 reversedHash = UInt256Reverse(theHash);
-//    __android_log_print(ANDROID_LOG_DEBUG, "Message from C: ", "reversedHash: %s", u256hex(reversedHash));
+    (*env)->ReleaseStringUTFChars(env, txHash, rawString);
     UInt256 sha256Hash;
     BRSHA256(&sha256Hash, theHash.u8, sizeof(theHash));
 
-//    UInt256 reversedHash = UInt256Reverse(sha256Hash);
     char *result = u256hex(sha256Hash);
     return (*env)->NewStringUTF(env, result);
 }
@@ -939,6 +980,7 @@ JNIEXPORT jbyteArray JNICALL Java_com_breadwallet_wallet_BRWalletManager_getAuth
     __android_log_print(ANDROID_LOG_DEBUG, "Message from C: ", "seedLen: %d", (int) seedLen);
     BRKey key;
     BRBIP32APIAuthKey(&key, bytesSeed, seedLen);
+    (*env)->ReleaseByteArrayElements(env, seed, bytesSeed, JNI_ABORT);
     char rawKey[BRKeyPrivKey(&key, NULL, 0)];
     BRKeyPrivKey(&key, rawKey, sizeof(rawKey));
 //    __android_log_print(ANDROID_LOG_DEBUG, "Message from C: ", "rawKey: %s", rawKey);
@@ -955,6 +997,7 @@ JNIEXPORT jstring JNICALL Java_com_breadwallet_wallet_BRWalletManager_getAuthPub
     jbyte *bytePrivKey = (*env)->GetByteArrayElements(env, privkey, 0);
     BRKey key;
     BRKeySetPrivKey(&key, (const char *) bytePrivKey);
+    (*env)->ReleaseByteArrayElements(env, privkey, bytePrivKey, JNI_ABORT);
 
     size_t len = BRKeyPubKey(&key, NULL, 0);
     uint8_t pubKey[len];
@@ -975,6 +1018,7 @@ JNIEXPORT jbyteArray JNICALL Java_com_breadwallet_wallet_BRWalletManager_getSeed
     UInt512 key = UINT512_ZERO;
     char *charPhrase = (char *) bytePhrase;
     BRBIP39DeriveKey(key.u8, charPhrase, NULL);
+    (*env)->ReleaseByteArrayElements(env, phrase, bytePhrase, JNI_ABORT);
     jbyteArray result = (*env)->NewByteArray(env, (jsize) sizeof(key));
     (*env)->SetByteArrayRegion(env, result, 0, (jsize) sizeof(key), (jbyte *) &key);
     return result;
@@ -1033,6 +1077,8 @@ JNIEXPORT jint JNICALL Java_com_breadwallet_wallet_BRWalletManager_getTxSize(
     int txLength = (*env)->GetArrayLength(env, serializedTransaction);
     jbyte *byteTx = (*env)->GetByteArrayElements(env, serializedTransaction, 0);
     BRTransaction *tmpTx = BRTransactionParse((uint8_t *) byteTx, (size_t) txLength);
+    (*env)->ReleaseByteArrayElements(env, serializedTransaction, byteTx, JNI_ABORT);
+    if (!tmpTx) return 0;
 
     return (jint) (jlong) BRTransactionSize(tmpTx);
 }
@@ -1088,6 +1134,7 @@ JNIEXPORT jbyteArray JNICALL Java_com_breadwallet_wallet_BRWalletManager_sweepBC
     UInt512 key = UINT512_ZERO;
     char *charPhrase = (char *) bytePhrase;
     BRBIP39DeriveKey(key.u8, charPhrase, NULL);
+    (*env)->ReleaseByteArrayElements(env, phrase, bytePhrase, JNI_ABORT);
 
     size_t seedSize = sizeof(key);
 
@@ -1108,4 +1155,56 @@ JNIEXPORT jbyteArray JNICALL Java_com_breadwallet_wallet_BRWalletManager_sweepBC
     free(buf);
     return result;
 
+}
+
+JNIEXPORT jbyteArray JNICALL
+Java_com_breadwallet_wallet_BRWalletManager_signMessageWithFirstKey(JNIEnv *env, jobject thiz,
+                                                                    jbyteArray phrase, jstring jMessage) {
+    if (!phrase || !jMessage) return NULL;
+    const char *magic = "Aetheris Signed Message:\n";
+    size_t magicLen = strlen(magic);
+
+    const char *msgStr = (*env)->GetStringUTFChars(env, jMessage, NULL);
+    if (!msgStr) return NULL;
+    size_t msgLen = strlen(msgStr);
+
+    size_t totalLen = BRVarIntSize(magicLen) + magicLen + BRVarIntSize(msgLen) + msgLen;
+    uint8_t *buf = malloc(totalLen);
+    if (!buf) {
+        (*env)->ReleaseStringUTFChars(env, jMessage, msgStr);
+        return NULL;
+    }
+
+    size_t off = 0;
+    off += BRVarIntSet(&buf[off], totalLen - off, magicLen);
+    memcpy(&buf[off], magic, magicLen);
+    off += magicLen;
+    off += BRVarIntSet(&buf[off], totalLen - off, msgLen);
+    memcpy(&buf[off], msgStr, msgLen);
+    off += msgLen;
+    (*env)->ReleaseStringUTFChars(env, jMessage, msgStr);
+
+    UInt256 md = UINT256_ZERO;
+    BRSHA256_2(&md, buf, off);
+    free(buf);
+
+    jbyte *bytePhrase = (*env)->GetByteArrayElements(env, phrase, 0);
+    if (!bytePhrase) return NULL;
+    UInt512 seed = UINT512_ZERO;
+    BRBIP39DeriveKey(seed.u8, (const char *) bytePhrase, NULL);
+    (*env)->ReleaseByteArrayElements(env, phrase, bytePhrase, JNI_ABORT);
+
+    BRKey key;
+    BRBIP32PrivKey(&key, seed.u8, sizeof(seed), 0, 0);
+    var_clean(&seed);
+
+    uint8_t compactSig[65];
+    size_t sigLen = BRKeyCompactSign(&key, compactSig, sizeof(compactSig), md);
+    BRKeyClean(&key);
+
+    if (sigLen != 65) return NULL;
+
+    jbyteArray result = (*env)->NewByteArray(env, 65);
+    (*env)->SetByteArrayRegion(env, result, 0, 65, (jbyte *) compactSig);
+    return result;
 }

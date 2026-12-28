@@ -214,6 +214,10 @@ JNIEXPORT jlong JNICALL Java_com_breadwallet_wallet_BRWalletManager_defaultFee(J
 JNIEXPORT jlong JNICALL Java_com_breadwallet_wallet_BRWalletManager_maxFee(JNIEnv *env,
                                                                            jobject thiz);
 
+JNIEXPORT jbyteArray JNICALL
+Java_com_breadwallet_wallet_BRWalletManager_signMessageWithFirstKey(JNIEnv *env, jobject thiz,
+                                                                    jbyteArray phrase, jstring jMessage);
+
 #ifdef __cplusplus
 }
 #endif

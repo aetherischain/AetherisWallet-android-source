@@ -28,6 +28,6 @@
         android:id="@+id/nav_stake"
         android:enabled="true"
         android:icon="@drawable/ic_shield"
-        android:title="Stake" />
+        android:title="@string/BottomNavItem.Stake.title" />
 
 </menu>

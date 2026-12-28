@@ -1,6 +1,7 @@
 package com.breadwallet.presenter.activities;
 
 import android.app.Activity;
+import android.content.Context;
 import android.content.Intent;
 import android.graphics.Bitmap;
 import android.os.Bundle;
@@ -13,11 +14,19 @@ import android.widget.ProgressBar;
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 import com.breadwallet.R;
+import com.breadwallet.tools.util.LocaleHelper;
 
 public class WebViewActivity extends AppCompatActivity {
     
     private WebView webView;
     private ProgressBar progressBar;
+
+    @Override
+    protected void attachBaseContext(Context newBase) {
+        super.attachBaseContext(
+            LocaleHelper.Companion.getInstance().setLocale(newBase)
+        );
+    }
     
     public static void start(Activity activity, String url, String title) {
         Intent intent = new Intent(activity, WebViewActivity.class);

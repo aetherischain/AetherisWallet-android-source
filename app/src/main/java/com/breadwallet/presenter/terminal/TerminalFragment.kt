@@ -6,21 +6,30 @@ import android.os.Looper
 import android.view.LayoutInflater
 import android.view.View
 import android.view.ViewGroup
+import android.widget.Button
 import android.widget.ProgressBar
 import android.widget.TextView
+import android.widget.Toast
 import androidx.fragment.app.Fragment
 import com.breadwallet.R
-import com.breadwallet.wallet.BRPeerManager
-import com.breadwallet.tools.util.BRConstants
 import com.breadwallet.tools.manager.BRSharedPrefs
+import com.breadwallet.tools.sqlite.PeerDataSource
+import com.breadwallet.tools.threads.BRExecutor
+import com.breadwallet.wallet.BRPeerManager
 import java.net.InetAddress
+import java.nio.ByteBuffer
+import java.nio.ByteOrder
+import java.util.Locale
 
 class TerminalFragment : Fragment() {
 
     private lateinit var syncStatusText: TextView
     private lateinit var nodesListText: TextView
     private lateinit var syncProgressBar: ProgressBar
+    private lateinit var refreshPeersBtn: Button
     private val handler = Handler(Looper.getMainLooper())
+    private var cachedDbPeerCount: Int = 0
+
     private val updateRunnable = object : Runnable {
         override fun run() {
             updateStatus()
@@ -37,11 +46,35 @@ class TerminalFragment : Fragment() {
         syncStatusText = view.findViewById(R.id.sync_status_text)
         nodesListText = view.findViewById(R.id.nodes_list_text)
         syncProgressBar = view.findViewById(R.id.sync_progress_bar)
+        refreshPeersBtn = view.findViewById(R.id.btn_refresh_peers)
+
+        refreshPeersBtn.setOnClickListener {
+            val ctx = context ?: return@setOnClickListener
+            refreshPeersBtn.isEnabled = false
+            Toast.makeText(ctx, getString(R.string.Terminal_refreshingToast), Toast.LENGTH_SHORT).show()
+            BRExecutor.getInstance().forLightWeightBackgroundTasks().execute {
+                try {
+                    PeerDataSource.getInstance(ctx).deleteAllPeers()
+                    BRPeerManager.getInstance().updateFixedPeer(ctx)
+                } finally {
+                    handler.post {
+                        if (isAdded) {
+                            refreshPeersBtn.isEnabled = true
+                            updateStatus()
+                        }
+                    }
+                }
+            }
+        }
         return view
     }
 
     override fun onResume() {
         super.onResume()
+        BRExecutor.getInstance().forLightWeightBackgroundTasks().execute {
+            val ctx = context ?: return@execute
+            cachedDbPeerCount = PeerDataSource.getInstance(ctx).allPeers.size
+        }
         handler.post(updateRunnable)
     }
 
@@ -56,33 +89,48 @@ class TerminalFragment : Fragment() {
         val estimatedHeight = BRPeerManager.getEstimatedBlockHeight()
         val startHeight = BRSharedPrefs.getStartHeight(context)
         val progressRaw = BRPeerManager.syncProgress(startHeight)
-        val progress = (progressRaw * 100).toInt()
+        val progress = (progressRaw * 100).toInt().coerceIn(0, 100)
 
         val isConnected = BRPeerManager.getInstance().isConnected
+        val downloadPeer = BRPeerManager.getInstance().currentPeerName ?: "-"
 
-        syncStatusText.text = "Status: ${if (isConnected) "CONNECTED" else "CONNECTING..."}\n" +
-                "Sync: $progress% ($progressRaw)\n" +
-                "Height: $currentHeight / $estimatedHeight\n" +
-                "Start Height: $startHeight"
-        syncProgressBar.progress = if (progress >= 0) progress else 0
+        val statusWord = if (isConnected) {
+            getString(R.string.Terminal_statusConnected)
+        } else {
+            getString(R.string.Terminal_statusConnecting)
+        }
+        syncStatusText.text = getString(
+            R.string.Terminal_statusFormat,
+            statusWord,
+            progress,
+            currentHeight,
+            estimatedHeight,
+            downloadPeer,
+            cachedDbPeerCount
+        )
+        syncProgressBar.progress = progress
 
         val peers = BRPeerManager.getInstance().connectedPeers
         val nodesInfo = StringBuilder()
         if (peers != null && peers.isNotEmpty()) {
-            nodesInfo.append("Total Peers: ${peers.size}\n\n")
+            nodesInfo.append(getString(R.string.Terminal_totalPeersFormat, peers.size)).append("\n\n")
             for (peer in peers) {
                 try {
-                    val addr = peer.peerAddress
-                    // BR core uses 16 byte IPv6/IPv4-mapped addresses
-                    val inetAddr = InetAddress.getByAddress(addr)
-                    val host = inetAddr.hostAddress.replace("/", "")
-                    nodesInfo.append("> $host\n")
-                } catch (e: Exception) {
-                    nodesInfo.append("> Unknown Peer Data\n")
+                    val addrBytes = peer.peerAddress
+                    val host = InetAddress.getByAddress(addrBytes).hostAddress?.replace("/", "") ?: "unknown"
+                    val portBytes = peer.peerPort
+                    val port = if (portBytes != null && portBytes.size >= 2) {
+                        ByteBuffer.wrap(portBytes, 0, 2).order(ByteOrder.nativeOrder()).short.toInt() and 0xFFFF
+                    } else {
+                        25198
+                    }
+                    nodesInfo.append("> ").append(host).append(':').append(port).append('\n')
+                } catch (_: Exception) {
+                    nodesInfo.append("> ").append(getString(R.string.Terminal_unknownPeer)).append('\n')
                 }
             }
         } else {
-            nodesInfo.append("Searching for peers...")
+            nodesInfo.append(getString(R.string.Terminal_searchingPeers))
         }
         nodesListText.text = nodesInfo.toString()
     }

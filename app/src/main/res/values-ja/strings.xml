@@ -4,7 +4,7 @@
     <!-- About screen blog label -->
   <string name="About.blog">ブログ</string>
   <!-- About screen footer -->
-  <string name="About.footer">Litecoin FoundationのLitewalletチームが作成\n%1$s</string>
+  <string name="About.footer">Aetheris TeamのAetheris Walletチームが作成\n%1$s</string>
   <!-- Privay Policy button label -->
   <string name="About.privacy">プライバシーポリシー</string>
   <!-- About screen reddit label -->
@@ -21,10 +21,10 @@
   <!-- Loading Wallet Message -->
   <string name="Account.loadingMessage">ウォレット読み込み中</string>
   <!-- Default wallet name -->
-  <string name="AccountHeader.defaultWalletName">マイブレッド</string>
+  <string name="AccountHeader.defaultWalletName">マイAetheris Wallet</string>
   <!-- Equals symbol -->
-    <string name="Donate.Dialog.title">ライトコイン財団に寄付する</string>
-    <string name="Donate.Dialog.message">ライトコイン財団へのご寄付に感謝いたします。 寄付は最終的なものであり、返金することはできません。 今後ともよろしくお願いいたします。</string>
+    <string name="Donate.Dialog.title">Aetheris Teamに寄付する</string>
+    <string name="Donate.Dialog.message">Aetheris Teamへのご寄付に感謝いたします。 寄付は最終的なものであり、返金することはできません。 今後ともよろしくお願いいたします。</string>
     <string name="Donate.Dialog.Positive.text">寄付</string>
   <string name="Donate.Dialog.Negative.text">キャンセル</string>
     <!-- Manage wallet button title -->
@@ -33,9 +33,9 @@
   <!-- Error alert title -->
   <string name="Alert.error">エラー</string>
   <!-- Keystore error -->
-  <string name="Alert.keystore.generic.android">Android OSのKeystoreに問題があります。support.litewallet.io にお問い合わせください。</string>
+  <string name="Alert.keystore.generic.android">Android OSのKeystoreに問題があります。support.Aetheris Wallet.io にお問い合わせください。</string>
   <!-- KeyStore error, keys are invalidated -->
-  <string name="Alert.keystore.invalidated.android">お使いのAndroidロック画面が無効にされたため、暗号化されたブレッドのデータはつい最近無効になりました。</string>
+  <string name="Alert.keystore.invalidated.android">お使いのAndroidロック画面が無効にされたため、暗号化されたAetheris Walletのデータはつい最近無効になりました。</string>
   <!-- Keystore error title -->
   <string name="Alert.keystore.title.android">Android KeyStoreエラー</string>
   <!-- No internet alert message -->
@@ -105,13 +105,13 @@
   <!-- Word label eg. Word #1, Word #2 -->
   <string name="ConfirmPaperPhrase.word">フレーズ #%1$s</string>
   <!-- Litecoin denomination picker label -->
-  <string name="DefaultCurrency.litecoinLabel">ライトコインの表示単位</string>
+  <string name="DefaultCurrency.litecoinLabel">Aetherisの表示単位</string>
   <!-- Exchange rate label -->
   <string name="DefaultCurrency.rateLabel">為替レート</string>
   <!-- Email unavailable alert title -->
     <!-- Email unavailable alert title -->
   <!-- Messaging unavailable alert title -->
-    <string name="ErrorMessages.loopingLockScreen.android">お使いの Android のバージョンにバグがあるため、Litewallet を認証できません。 【詳しくはこちらをタップしてください。】</string>
+    <string name="ErrorMessages.loopingLockScreen.android">お使いの Android のバージョンにバグがあるため、Aetheris Wallet を認証できません。 【詳しくはこちらをタップしてください。】</string>
     <string name="ErrorMessages.messagingUnavailableMessage">この端末はメール送信の設定がされていません。</string>
   <!-- Messaging unavailable alert title -->
   <string name="ErrorMessages.messagingUnavailableTitle">メッセージの送受信ができません</string>
@@ -134,7 +134,7 @@
   <!-- Checking private key balance progress view text -->
   <string name="Import.checking">秘密鍵の残高確認中...</string>
   <!-- Sweep private key confirmation message -->
-  <string name="Import.confirm">この秘密鍵からウォレットに%1$sを送信しますか? ライトコインネットワークは手数料%2$sを頂戴します。</string>
+  <string name="Import.confirm">この秘密鍵からウォレットに%1$sを送信しますか? Aetherisネットワークは手数料%2$sを頂戴します。</string>
   <!-- Duplicate key error message -->
   <string name="Import.Error.duplicate">この秘密鍵はすでにあなたのウォレットに存在しています。</string>
   <!-- empty private key error message -->
@@ -152,13 +152,13 @@
   <!-- Caption for graphics -->
   <string name="Import.leftCaption">インポート\nされる\nウォレット</string>
   <!-- Import wallet intro screen message -->
-  <string name="Import.message">ウォレットをインポートすると、1回のトランザクションで、ご自身の他のウォレットからすべてのお金をブレッドのウォレットへ転送できます。</string>
+  <string name="Import.message">ウォレットをインポートすると、1回のトランザクションで、ご自身の他のウォレットからすべてのお金をAetheris Walletのウォレットへ転送できます。</string>
   <!-- Enter password alert view title -->
   <string name="Import.password">この秘密鍵はパスワードで保護されています。</string>
   <!-- password textfield placeholder -->
   <string name="Import.passwordPlaceholder">パスワード</string>
   <!-- Caption for graphics -->
-  <string name="Import.rightCaption">あなたの\nブレッドの\nウォレット</string>
+  <string name="Import.rightCaption">あなたの\nAetheris Walletの\nウォレット</string>
   <!-- Scan Private key button label -->
   <string name="Import.scan">秘密鍵をスキャン</string>
   <!-- Import wallet success alert title -->
@@ -178,16 +178,16 @@
   <!-- Ignore jailbreak warning button -->
   <string name="JailbreakWarnings.ignore">無視する</string>
   <!-- Jailbreak warning message -->
-  <string name="JailbreakWarnings.messageWithBalance">端末がセキュリティの危険にさらされている可能性があります\n 「脱獄」アプリはブレッドのキーチェーンデータにアクセスし、あなたのライトコインを盗む恐れがあります!  直ちにこのウォレットを完全削除して、安全な端末で復元して下さい。</string>
+  <string name="JailbreakWarnings.messageWithBalance">端末がセキュリティの危険にさらされている可能性があります\n 「脱獄」アプリはAetheris Walletのキーチェーンデータにアクセスし、あなたのAetherisを盗む恐れがあります!  直ちにこのウォレットを完全削除して、安全な端末で復元して下さい。</string>
   <!-- Jailbreak warning message -->
-  <string name="JailbreakWarnings.messageWithoutBalance">端末がセキュリティの危険にさらされている可能性があります\n「脱獄」アプリはブレッドのキーチェーンデータにアクセスし、あなたのライトコインを盗む恐れがあります!  ブレッドは必ず脱獄端末以外で利用してください。</string>
+  <string name="JailbreakWarnings.messageWithoutBalance">端末がセキュリティの危険にさらされている可能性があります\n「脱獄」アプリはAetheris Walletのキーチェーンデータにアクセスし、あなたのAetherisを盗む恐れがあります!  Aetheris Walletは必ず脱獄端末以外で利用してください。</string>
   <!-- Jailbreak warning title -->
   <string name="JailbreakWarnings.title">警告</string>
   <!-- Wipe wallet button -->
   <!-- Location services disabled error -->
   <string name="LocationPlugin.disabled">位置情報サービスが無効化されています。</string>
   <!-- No permissions for location services -->
-  <string name="LocationPlugin.notAuthorized">ブレッドは位置情報サービスへのアクセスが許可されていません。</string>
+  <string name="LocationPlugin.notAuthorized">Aetheris Walletは位置情報サービスへのアクセスが許可されていません。</string>
   <!-- Wallet creation date prefix -->
   <string name="ManageWallet.creationDatePrefix">あなたは%1$sでご自身のウォレットを作成しました</string>
   <!-- Manage wallet description text -->
@@ -197,7 +197,7 @@
   <!-- Manage wallet modal title -->
   <string name="ManageWallet.title">ウォレットを管理</string>
   <!-- Buy bitcoin title -->
-  <string name="MenuButton.buy">ライトコインを購入</string>
+  <string name="MenuButton.buy">Aetherisを購入</string>
   <!-- Menu button title -->
   <string name="MenuButton.lock">ウォレットにロックを設定する</string>
   <!-- Menu button title -->
@@ -229,7 +229,7 @@
   <!-- Node status label -->
   <string name="NodeSelector.statusLabel">ノードの接続状況</string>
   <!-- Node Selector view title -->
-  <string name="NodeSelector.title">ライトコインノード</string>
+  <string name="NodeSelector.title">Aetherisノード</string>
   <!-- Bad Payment request alert title -->
   <string name="PaymentProtocol.Errors.badPaymentRequest">不正な支払い要求</string>
   <!-- Error opening payment protocol file message -->
@@ -241,9 +241,9 @@
   <!-- Payment too small alert title -->
   <string name="PaymentProtocol.Errors.smallOutputError">支払いが行えませんでした</string>
   <!-- Amount too small error message -->
-  <string name="PaymentProtocol.Errors.smallPayment">%1$s未満のライトコインの支払いは行えません。</string>
+  <string name="PaymentProtocol.Errors.smallPayment">%1$s未満のAetherisの支払いは行えません。</string>
   <!-- Output too small error message. -->
-  <string name="PaymentProtocol.Errors.smallTransaction">ライトコインのトランザクションの出力は%1$s以上である必要があります。</string>
+  <string name="PaymentProtocol.Errors.smallTransaction">Aetherisのトランザクションの出力は%1$s以上である必要があります。</string>
   <!-- Unsupported signature type payment protocol error message -->
   <string name="PaymentProtocol.Errors.unsupportedSignatureType">署名の種類がサポートされていません</string>
   <!-- Untrusted certificate payment protocol error message -->
@@ -279,7 +279,7 @@
   <!-- Button on fingerprint prompt so the user can enter their PIN instead -->
   <string name="Prompts.TouchId.usePin.android">PIN</string>
   <!-- Upgrade PIN prompt body. -->
-  <string name="Prompts.UpgradePin.body">ブレッドは6桁のPINコード使用にアップグレードされました。こちらをタップして更新してください。</string>
+  <string name="Prompts.UpgradePin.body">Aetheris Walletは6桁のPINコード使用にアップグレードされました。こちらをタップして更新してください。</string>
   <!-- Upgrade PIN prompt title. -->
   <string name="Prompts.UpgradePin.title">PINコードを更新する</string>
   <!-- Notifications will be added later but users can set their preferences now, which is why we specify "in the future". -->
@@ -313,7 +313,7 @@
   <!-- Enter paper key instruction -->
   <string name="RecoverWallet.instruction">紙の鍵を入力してください</string>
   <!-- Recover wallet intro -->
-  <string name="RecoverWallet.intro">紙の鍵を使用し、あなたのブレッドを復元する。</string>
+  <string name="RecoverWallet.intro">紙の鍵を使用し、あなたのAetheris Walletを復元する。</string>
   <!-- Invalid paper key message -->
   <string name="RecoverWallet.invalid">あなたが入力した紙の鍵は無効です。各フレーズを再確認の上、もう一度お試しください。</string>
   <!-- Previous button accessibility label -->
@@ -341,7 +341,7 @@
   <!-- extimated time -->
   <string name="ReScan.body1">20〜45分</string>
   <!-- Syncing explanation -->
-  <string name="ReScan.body2">ライトコインネットワークでトランザクションが完了したと表示されているが、Loaf上では完了と表示されない場合。</string>
+  <string name="ReScan.body2">Aetherisネットワークでトランザクションが完了したと表示されているが、Loaf上では完了と表示されない場合。</string>
   <!-- Syncing explanation -->
   <string name="ReScan.body3">送金しているが、拒否され続けている場合。</string>
   <!-- Start Sync button label -->
@@ -367,11 +367,11 @@
   <!-- Security Center Info -->
   <string name="SecurityCenter.info">セキュリティを最大限に高めるため、すべてのセキュリティ設定を有効にしてください。</string>
   <!-- Paper Key button description -->
-  <string name="SecurityCenter.paperKeyDescription">あなたが携帯電話を紛失したり、アップグレードした場合にご自身のライトコインへアクセスできる唯一の方法です。</string>
+  <string name="SecurityCenter.paperKeyDescription">あなたが携帯電話を紛失したり、アップグレードした場合にご自身のAetherisへアクセスできる唯一の方法です。</string>
   <!-- Paper Key button title -->
   <string name="SecurityCenter.paperKeyTitle">ペーパーキー</string>
   <!-- PIN button description -->
-  <string name="SecurityCenter.pinDescription">アクセス権限のないユーザーからあなたのブレッドを守ります。</string>
+  <string name="SecurityCenter.pinDescription">アクセス権限のないユーザーからあなたのAetheris Walletを守ります。</string>
   <!-- PIN button title -->
   <string name="SecurityCenter.pinTitle">6桁のPINコード</string>
   <!-- Security Center Title -->
@@ -387,13 +387,13 @@
   <!-- Balance: $4.00 -->
   <string name="Send.balance">残高: %1$s</string>
   <!-- Instructions how to allow the camera access for the app -->
-  <string name="Send.cameraUnavailabeMessage.android">「設定」 &gt; 「アプリ」 &gt; 「ブレッド」 &gt; 「許可」でカメラへのアクセスを許可してください</string>
+  <string name="Send.cameraUnavailabeMessage.android">「設定」 &gt; 「アプリ」 &gt; 「Aetheris Wallet」 &gt; 「許可」でカメラへのアクセスを許可してください</string>
   <!-- Permission required to access camera -->
-  <string name="Send.cameraUnavailabeTitle.android">ブレッドはカメラへのアクセスを許可されていません</string>
+  <string name="Send.cameraUnavailabeTitle.android">Aetheris Walletはカメラへのアクセスを許可されていません</string>
   <!-- Camera not allowed message -->
   <string name="Send.cameraunavailableMessage">設定画面へ移動し、カメラへのアクセス許可をしてください。</string>
   <!-- Camera not allowed alert title -->
-  <string name="Send.cameraUnavailableTitle">ブレッドはカメラへのアクセスが許可されていません</string>
+  <string name="Send.cameraUnavailableTitle">Aetheris Walletはカメラへのアクセスが許可されていません</string>
   <!-- Warning when sending to self. -->
   <string name="Send.containsAddress">送金先がご自身のアドレスになっています。自分宛てには送金できません。</string>
   <!-- Could not create transaction alert title -->
@@ -407,9 +407,9 @@
   <!-- Payee identity not certified alert title. -->
   <string name="Send.identityNotCertified">受取人の本人確認が行われていません。</string>
   <!-- Invalid address alert message -->
-  <string name="Send.invalidAddressMessage">送金先のアドレスが無効なライトコインアドレスです。</string>
+  <string name="Send.invalidAddressMessage">送金先のアドレスが無効なAetherisアドレスです。</string>
   <!-- Invalid address on pasteboard message -->
-  <string name="Send.invalidAddressOnPasteboard">ペーストボードに有効なライトコインアドレスが入っていません。</string>
+  <string name="Send.invalidAddressOnPasteboard">ペーストボードに有効なAetherisアドレスが入っていません。</string>
   <!-- Invalid address alert title -->
   <string name="Send.invalidAddressTitle">無効なアドレスです</string>
   <!-- Is rescanning error message -->
@@ -433,7 +433,7 @@
   <!-- Send screen title (as in "this is the screen for sending money") -->
   <string name="Send.title">送金</string>
   <!-- Send money to label -->
-  <string name="Send.toLabel">Litecoinのアドレスを入力してください。</string>
+  <string name="Send.toLabel">Aetherisのアドレスを入力してください。</string>
 
   <!-- Enter to match domain name to LTC Address -->
   <string name="Send.UnstoppableDomains.placeholder">.crypto、.wallet、.zil、.nft、.blockchain、\ n.bitcoin、.coin、.888、.dao、または.xドメインを入力します。</string>
@@ -445,7 +445,7 @@
   <string name="Send.UnstoppableDomains.domainResolved">あなたの住所は解決されました！</string>
 
   <!-- Adress already used alert message - first part -->
-  <string name="Send.UsedAddress.firstLine">ライトコインアドレスは、個人利用のみを想定しています。</string>
+  <string name="Send.UsedAddress.firstLine">Aetherisアドレスは、個人利用のみを想定しています。</string>
   <!-- Adress already used alert message - second part -->
   <string name="Send.UsedAddress.secondLIne">再利用は、最初の利用者と受取人の両方のプライバシーの侵害につながるおそれがあり、受取人がアドレスを直接管理しない場合、損害につながるおそれもあります。</string>
   <!-- Adress already used alert title -->
@@ -459,7 +459,7 @@
   <!-- Join Early access label -->
   <string name="Settings.earlyAccess">早期アクセスに参加</string>
   <!-- Are you enjoying Loaf alert message body -->
-  <string name="Settings.enjoying">ブレッドをお楽しみいただいていますか?</string>
+  <string name="Settings.enjoying">Aetheris Walletをお楽しみいただいていますか?</string>
   <!-- Import wallet label -->
   <string name="Settings.importTitle">ウォレットをインポート</string>
   <!-- Manage settings section header -->
@@ -483,7 +483,7 @@
   <!-- Start or recover another wallet menu label. -->
   <string name="Settings.wipe">別のウォレットを作成、または復元する</string>
   <!-- Share data view body -->
-  <string name="ShareData.body">匿名データをシェアして、ブレッドの改善にご協力ください。これにはいかなる財務情報も含まれません。私たちはあなたの財務プライバシーを尊重しています。</string>
+  <string name="ShareData.body">匿名データをシェアして、Aetheris Walletの改善にご協力ください。これにはいかなる財務情報も含まれません。私たちはあなたの財務プライバシーを尊重しています。</string>
   <!-- Share data header -->
   <string name="ShareData.header">データをシェしますか?</string>
   <!-- Share data switch label. -->
@@ -491,7 +491,7 @@
   <!-- button label -->
   <string name="StartPaperPhrase.againButtonTitle">紙の鍵をもう一度書き留めてください</string>
   <!-- Paper key explanation text. -->
-  <string name="StartPaperPhrase.body">紙の鍵は、あなたが携帯電話を紛失したり、盗まれたり、壊れたり、アップグレードした場合に、ご自身のブレッドを復元できる唯一の方法です。\n\nフレーズの一覧を表示しますので、紙に書き留めて安全に保管してください。</string>
+  <string name="StartPaperPhrase.body">紙の鍵は、あなたが携帯電話を紛失したり、盗まれたり、壊れたり、アップグレードした場合に、ご自身のAetheris Walletを復元できる唯一の方法です。\n\nフレーズの一覧を表示しますので、紙に書き留めて安全に保管してください。</string>
   <!-- button label -->
   <string name="StartPaperPhrase.buttonTitle">紙の鍵を書き留めてください</string>
   <!-- Argument is date -->
@@ -523,13 +523,13 @@
   <!-- Fingerprint Is Not Setup -->
   <string name="TouchIdSettings.disabledWarning.title.android">指紋認証が有効ではありません</string>
   <!-- Touch Id screen label -->
-  <string name="TouchIdSettings.label">設定された限度額以下の送金を行う場合には、指紋を使ってご自身のブレッドのロックを解除してください。</string>
+  <string name="TouchIdSettings.label">設定された限度額以下の送金を行う場合には、指紋を使ってご自身のAetheris Walletのロックを解除してください。</string>
   <!-- Link Text (see TouchIdSettings.customizeText) -->
   <string name="TouchIdSettings.linkText">Touch ID利用限度額画面</string>
   <!-- Spending Limit: b100,000 ($100) -->
   <string name="TouchIdSettings.spendingLimit">利用限度: %1$s (%2$s)</string>
   <!-- Touch id switch label. -->
-  <string name="TouchIdSettings.switchLabel">ブレッドでTouch IDの有効化</string>
+  <string name="TouchIdSettings.switchLabel">Aetheris WalletでTouch IDの有効化</string>
   <!-- Enable fingerprint for this wallet called Loaf -->
   <string name="TouchIdSettings.switchLabel.android">指紋認証を有効にする</string>
   <!-- Touch ID settings view title -->
@@ -607,7 +607,7 @@
   <!-- "Sent [$5] to [address]" => This is the "to [address]" part. -->
   <string name="TransactionDetails.to">%1$sに</string>
   <!-- Transaction ID header -->
-  <string name="TransactionDetails.txHashHeader">ライトコイン トランザクションID</string>
+  <string name="TransactionDetails.txHashHeader">Aetheris トランザクションID</string>
   <!-- (this transaction was) Received at this address: -->
   <string name="TransactionDirection.address">このアドレスで受け取りました</string>
   <!-- (this transaction was) Sent to this address: -->
@@ -625,7 +625,7 @@
   <!-- Instruction to touch the sensor for fingerprint authentication -->
   <string name="UnlockScreen.touchIdInstructions.android">タッチセンサー</string>
   <!-- TouchID prompt text -->
-  <string name="UnlockScreen.touchIdPrompt">ブレッドのロックを解除してください。</string>
+  <string name="UnlockScreen.touchIdPrompt">Aetheris Walletのロックを解除してください。</string>
   <!-- Device authentication body -->
   <string name="UnlockScreen.touchIdPrompt.android">続行するためAndroid機器のロックを解除 してください</string>
   <!-- Unlock with TouchID accessibility label -->
@@ -638,9 +638,9 @@
   <!-- Forget Seed Phrase or PIN -->
   <string name="UnlockScreen.forgetSeedPhraseOrPIN">シードフレーズまたはPINをお忘れですか？</string>
   <!-- Update PIN caption text -->
-  <string name="UpdatePin.caption">このPINコードは覚えておいてください。忘れた場合、ご自身のライトコインへアクセスできなくなります。</string>
+  <string name="UpdatePin.caption">このPINコードは覚えておいてください。忘れた場合、ご自身のAetherisへアクセスできなくなります。</string>
   <!-- PIN creation info. -->
-  <string name="UpdatePin.createInstruction">あなたのPINコードはご自身のブレッドのロックを解除したり、送金する時に利用します。</string>
+  <string name="UpdatePin.createInstruction">あなたのPINコードはご自身のAetheris Walletのロックを解除したり、送金する時に利用します。</string>
   <!-- Update PIN title -->
   <string name="UpdatePin.createTitle">PINコードの設定</string>
   <!-- Update PIN title -->
@@ -682,7 +682,7 @@
   <!-- Updating webview message -->
   <string name="Webview.updating">更新中...</string>
   <!-- Welcome screen text. (?) will be replaced with the help icon users should look for. -->
-  <string name="Welcome.body">Loafwalletは新しい見た目と新機能を備えて、Loafという名前に生まれ変わりました。\n\nヘルプをご覧になるには、ほとんどの画面の右上にある(?)をお探しください。</string>
+  <string name="Welcome.body">Aetheris Walletは新しい見た目と新機能を備えて、Loafという名前に生まれ変わりました。\n\nヘルプをご覧になるには、ほとんどの画面の右上にある(?)をお探しください。</string>
   <!-- Top title of welcome screen -->
   <string name="Welcome.title">Loafへようこそ！</string>
   <!-- Wipe wallet alert message -->
@@ -713,7 +713,7 @@
   <string name="WritePaperPhrase.previous">前へ</string>
   <!-- 1 of 3 -->
   <string name="WritePaperPhrase.step">%2$dの%1$d</string>
-  <string name="Donate.title">ライトコイン財団に寄付してください (%1$s)</string>
+  <string name="Donate.title">Aetheris Teamに寄付してください (%1$s)</string>
   <string name="Donate.title.confirmation">寄付を確認する</string>
   <string name="Confirmation.processingAndDonationTime">処理時間：これらのトランザクションの処理には %1$s 分かかります。</string>
   <string name="Confirmation.donateLabel">寄付金額：</string>
@@ -724,13 +724,13 @@
   <string name="FeeSelector.luxuryTime">2.5～5+分</string>
   <string name="BottomNavItem.History.title">歴史</string>
   <string name="ManageWallet.balance">残高</string>
-  <string name="BuyCenter.moonpay.FinancialDetails">"•多くの法定紙幣ペアでLTCを購入する\n•複数の方法で支払う\n•グローバル決済プロバイダー"</string>
-  <string name="Login.currentLtcPrice">現在のLTC値 %1$s</string>
+  <string name="BuyCenter.moonpay.FinancialDetails">"•多くの法定紙幣ペアでAETHを購入する\n•複数の方法で支払う\n•グローバル決済プロバイダー"</string>
+  <string name="Login.currentAETHPrice">現在のAETH値 %1$s</string>
   <string name="Settings.languages">言語</string>
   <string name="Settings.ChangeLanguage.alertMessage">言語を日本語に変更してもよろしいですか?</string>
   <string name="BuyCenter.bitrefill.Title">Bitrefill</string>
   <string name="BuyCenter.bitrefill.FinancialDetails">ギフトカードの購入\n• プリペイド携帯電話の補充\n• Steam、Amazon、Hotels.com\n• 170 か国で利用可能</string>
-  <string name="Donate.toThe.LWTeam">寄付先: Litewallet インフラストラクチャ</string>
+  <string name="Donate.toThe.LWTeam">寄付先: Aetheris Wallet インフラストラクチャ</string>
   <string name="show_seed_label">見せる</string>
   <string name="settings_show_seed">私のシードフレーズを表示</string>
   <string name="sync_preferences">同期設定: %1$s 誤検知</string>
@@ -742,7 +742,7 @@
   <!-- Announce Updates View -->
   <string name="Announce.title">何も見逃してはいけない</string>
   <string name="Announce.close">閉じる</string>
-  <string name="Announce.description">登録すると、Litewalletチームからの最新情報やコンテストのお知らせを受け取ることができます！通知を受信して、ライブニュース、価格、マーケット情報を入手しましょう！</string>
+  <string name="Announce.description">登録すると、Aetheris Walletチームからの最新情報やコンテストのお知らせを受け取ることができます！通知を受信して、ライブニュース、価格、マーケット情報を入手しましょう！</string>
   <string name="Announce.no_thanks">いえ、結構です</string>
     <string name="Fees.Service">サービス</string>
     <string name="Network.feeLabel">通信網</string>

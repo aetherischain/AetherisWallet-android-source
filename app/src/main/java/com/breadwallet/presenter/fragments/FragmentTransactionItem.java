@@ -237,12 +237,28 @@ public class FragmentTransactionItem extends Fragment {
             eb
         );
         if (sent) amountString = "-" + amountString;
-        String addr = item.getTo()[0];
+        String addr = "";
+        if (sent) {
+            if (item.getTo() != null && item.getTo().length > 0 && item.getTo()[0] != null) {
+                addr = item.getTo()[0];
+            }
+        } else {
+            if (item.getFrom() != null && item.getFrom().length > 0 && item.getFrom()[0] != null) {
+                addr = item.getFrom()[0];
+            } else if (item.getTo() != null && item.getTo().length > 0 && item.getTo()[0] != null) {
+                addr = item.getTo()[0];
+            }
+        }
         String toFrom = sent
             ? String.format(getString(R.string.TransactionDetails_to), addr)
             : String.format(getString(R.string.TransactionDetails_from), addr);
 
-        mTxHash.setText(item.getTxHashHexReversed());
+        String rawTxHex = item.getTxHashHexReversed();
+        if (TextUtils.isEmpty(rawTxHex) && item.getTxHash() != null) {
+            rawTxHex = Utils.reverseHex(Utils.bytesToHex(item.getTxHash()));
+        }
+        final String finalTxHex = rawTxHex != null ? rawTxHex : "";
+        mTxHash.setText(finalTxHex);
         mTxHash.setOnClickListener(
             new View.OnClickListener() {
                 @Override
@@ -267,21 +283,32 @@ public class FragmentTransactionItem extends Fragment {
         );
 
         mTxHashLink.setOnClickListener(view -> {
+            if (TextUtils.isEmpty(finalTxHex)) {
+                Toast.makeText(getActivity(), "Transaction hash unavailable", Toast.LENGTH_SHORT).show();
+                return;
+            }
             close();
-            String txUrl =
-                BRConstants.BLOCK_EXPLORER_BASE_URL +
-                item.getTxHashHexReversed();
+            String txUrl = BRConstants.BLOCK_EXPLORER_BASE_URL + finalTxHex;
             Timber.d("timber: txUrl = %s", txUrl);
-            Intent browserIntent = new Intent(
-                Intent.ACTION_VIEW,
-                Uri.parse(txUrl)
-            );
-            startActivity(browserIntent);
-            getActivity()
-                .overridePendingTransition(
-                    R.anim.enter_from_bottom,
-                    R.anim.empty_300
+            try {
+                Intent browserIntent = new Intent(
+                    Intent.ACTION_VIEW,
+                    Uri.parse(txUrl)
                 );
+                startActivity(browserIntent);
+                if (getActivity() != null) {
+                    getActivity()
+                        .overridePendingTransition(
+                            R.anim.enter_from_bottom,
+                            R.anim.empty_300
+                        );
+                }
+            } catch (Exception e) {
+                Timber.e(e, "timber: failed opening block explorer url: %s", txUrl);
+                if (getActivity() != null) {
+                    Toast.makeText(getActivity(), "No browser found to open explorer", Toast.LENGTH_SHORT).show();
+                }
+            }
         });
 
         int level = getLevel(item);
@@ -316,10 +343,11 @@ public class FragmentTransactionItem extends Fragment {
         boolean removeView = sent || !availableForSpend;
         Timber.d("timber: fillTexts: removeView : %s", removeView);
         if (!removeView) {
+            mAvailableSpend.setVisibility(View.VISIBLE);
             mAvailableSpend.setText(getString(R.string.Transaction_available));
         } else {
             mAvailableSpend.setText("");
-            signalLayout.removeView(mAvailableSpend);
+            mAvailableSpend.setVisibility(View.GONE);
         }
 
         if (level == 6) {
@@ -435,6 +463,8 @@ public class FragmentTransactionItem extends Fragment {
     }
 
     private String getShortAddress(String sendAddress) {
+        if (sendAddress == null) return "";
+        if (sendAddress.length() <= 10) return sendAddress;
         String p1 = sendAddress.substring(0, 5);
         String p2 = sendAddress.substring(
             sendAddress.length() - 5,

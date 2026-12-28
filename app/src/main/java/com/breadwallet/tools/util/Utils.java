@@ -276,7 +276,7 @@ public class Utils {
         return String.format(
             Locale.ENGLISH,
             "%s/%d %s Android/%s",
-            "Litewallet",
+            "AetherisWallet",
             versionNumber,
             cfnetwork,
             Build.VERSION.RELEASE

@@ -31,6 +31,11 @@ public class BRDialog {
         BRExecutor.getInstance().forMainThreadTasks().execute(new Runnable() {
             @Override
             public void run() {
+                Activity act = (Activity) app;
+                if (act.isFinishing() || act.isDestroyed() || act.getFragmentManager().isStateSaved()) {
+                    Timber.d("timber: showCustomDialog: FAILED, activity state unavailable");
+                    return;
+                }
                 dialog = new BRDialogView();
                 dialog.setTitle(title);
                 dialog.setMessage(message);
@@ -40,7 +45,7 @@ public class BRDialog {
                 dialog.setNegListener(negListener);
                 dialog.setDismissListener(dismissListener);
                 dialog.setIconRes(iconRes);
-                dialog.show(((Activity) app).getFragmentManager(), dialog.getClass().getName());
+                dialog.show(act.getFragmentManager(), dialog.getClass().getName());
             }
         });
 
@@ -58,6 +63,11 @@ public class BRDialog {
         BRExecutor.getInstance().forMainThreadTasks().execute(new Runnable() {
             @Override
             public void run() {
+                Activity act = (Activity) app;
+                if (act.isFinishing() || act.isDestroyed() || act.getFragmentManager().isStateSaved()) {
+                    Timber.d("timber: showCustomDialog(span): FAILED, activity state unavailable");
+                    return;
+                }
                 dialog = new BRDialogView();
                 dialog.setTitle(title);
                 dialog.setSpan(message);//setting Span instead of String
@@ -67,7 +77,7 @@ public class BRDialog {
                 dialog.setNegListener(negListener);
                 dialog.setDismissListener(dismissListener);
                 dialog.setIconRes(iconRes);
-                dialog.show(((Activity) app).getFragmentManager(), dialog.getClass().getName());
+                dialog.show(act.getFragmentManager(), dialog.getClass().getName());
             }
         });
     }

@@ -85,9 +85,10 @@ public class DisabledActivity extends BRActivity {
     protected void onResume() {
         super.onResume();
         long disabledUntil = AuthManager.getInstance().disabledUntil(this);
-        long disabledTime = disabledUntil - System.currentTimeMillis();
-        int seconds = (int) disabledTime / 1000;
-        timer = new CountDownTimer(seconds * 1000, 1000) {
+        long now = Math.max(System.currentTimeMillis(), com.breadwallet.tools.manager.BRSharedPrefs.getSecureTime(this));
+        long disabledTime = Math.max(0L, disabledUntil - now);
+        if (timer != null) timer.cancel();
+        timer = new CountDownTimer(disabledTime, 1000) {
             public void onTick(long millisUntilFinished) {
                 long durationSeconds = (millisUntilFinished / 1000);
                 untilLabel.setText(String.format(Locale.getDefault(), "%02d:%02d:%02d", durationSeconds / 3600,
@@ -111,8 +112,10 @@ public class DisabledActivity extends BRActivity {
     @Override
     protected void onPause() {
         super.onPause();
-        timer.cancel();
-
+        if (timer != null) {
+            timer.cancel();
+            timer = null;
+        }
     }
 
     @Override

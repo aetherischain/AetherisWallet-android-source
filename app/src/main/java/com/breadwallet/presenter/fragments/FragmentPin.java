@@ -3,6 +3,7 @@ package com.breadwallet.presenter.fragments;
 import android.app.Activity;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.Looper;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -14,6 +15,8 @@ import android.widget.TextView;
 import androidx.annotation.Nullable;
 import androidx.constraintlayout.widget.ConstraintLayout;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentActivity;
+import androidx.fragment.app.FragmentManager;
 
 import com.breadwallet.R;
 import com.breadwallet.presenter.activities.BreadActivity;
@@ -65,7 +68,8 @@ public class FragmentPin extends Fragment {
         mainLayout.setOnClickListener(new View.OnClickListener() {
             @Override
             public void onClick(View v) {
-                requireActivity().getSupportFragmentManager().beginTransaction().remove(FragmentPin.this).commit();
+                cancelOnce();
+                dismissSelfOnMainThread();
             }
         });
 
@@ -179,11 +183,35 @@ public class FragmentPin extends Fragment {
                     Timber.e(e);
                 }
                 authSucceeded = true;
-                completion.onComplete();
                 Activity app = getActivity();
-                AuthManager.getInstance().authSuccess(app);
-                if (app != null)
-                    app.getFragmentManager().popBackStack();
+                if (app != null) {
+                    AuthManager.getInstance().authSuccess(app);
+                }
+                if (completion != null) {
+                    completion.onComplete();
+                }
+                dismissSelfOnMainThread();
+            }
+        });
+    }
+
+    private void cancelOnce() {
+        if (!authSucceeded && completion != null) {
+            authSucceeded = true;
+            completion.onCancel();
+        }
+    }
+
+    private void dismissSelfOnMainThread() {
+        new Handler(Looper.getMainLooper()).post(() -> {
+            FragmentActivity fa = getActivity();
+            if (fa == null || fa.isFinishing() || fa.isDestroyed() || !isAdded()) return;
+            FragmentManager fm = fa.getSupportFragmentManager();
+            if (fm.isStateSaved()) return;
+            try {
+                fm.popBackStack(FragmentPin.class.getName(), FragmentManager.POP_BACK_STACK_INCLUSIVE);
+            } catch (Exception e) {
+                Timber.w(e, "timber: dismissSelfOnMainThread failed");
             }
         });
     }
@@ -202,6 +230,15 @@ public class FragmentPin extends Fragment {
     @Override
     public void onStop() {
         super.onStop();
+    }
+
+    @Override
+    public void onDestroy() {
+        FragmentActivity fa = getActivity();
+        if (fa == null || !fa.isChangingConfigurations()) {
+            cancelOnce();
+        }
+        super.onDestroy();
     }
 
     public void setCompletion(BRAuthCompletion completion) {

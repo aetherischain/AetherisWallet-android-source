@@ -18,6 +18,14 @@ class IntroLanguageResource {
                 Language.ENGLISH
             ),
             IntroLanguage(
+                Language.ROMANIAN.code,
+                Language.ROMANIAN.title,
+                "Cel mai sigur și de încredere mod de a folosi Aetheris.",
+                R.raw.english,
+                "Sigur doriți să schimbați limba în română?",
+                Language.ROMANIAN
+            ),
+            IntroLanguage(
                 Language.SPANISH.code,
                 Language.SPANISH.title,
                 "La forma más segura de usar Aetheris.",

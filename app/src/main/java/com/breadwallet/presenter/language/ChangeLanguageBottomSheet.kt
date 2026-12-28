@@ -63,6 +63,7 @@ class ChangeLanguageBottomSheet : RoundedBottomSheetDialogFragment() {
         binding.okButton.setOnClickListener {
             dismiss()
             if (LocaleHelper.instance.setLocaleIfNeeded(adapter.selectedLanguage())) {
+                LocaleHelper.instance.applyToResources(requireContext().applicationContext)
                 val intent = Intent(requireContext(), IntroActivity::class.java)
                 intent.flags = Intent.FLAG_ACTIVITY_NEW_TASK or Intent.FLAG_ACTIVITY_CLEAR_TASK
                 startActivity(intent)

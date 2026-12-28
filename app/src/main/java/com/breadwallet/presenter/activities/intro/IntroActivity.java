@@ -3,9 +3,11 @@ package com.breadwallet.presenter.activities.intro;
 import android.app.Dialog;
 import android.content.Context;
 import android.content.Intent;
+import android.graphics.Color;
 import android.graphics.Point;
 import android.os.Bundle;
 import android.os.Handler;
+import android.os.Looper;
 import android.util.Log;
 import android.view.View;
 import android.widget.Button;
@@ -64,6 +66,45 @@ public class IntroActivity extends BRActivity implements Serializable {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
+        getWindow().setStatusBarColor(Color.parseColor("#060A1D"));
+        getWindow().setNavigationBarColor(Color.parseColor("#060A1D"));
+        View decorView = getWindow().getDecorView();
+        decorView.setSystemUiVisibility(
+            decorView.getSystemUiVisibility() & ~View.SYSTEM_UI_FLAG_LIGHT_STATUS_BAR
+        );
+
+        if (BRKeyStore.AUTH_DURATION_SEC != 300) {
+            RuntimeException ex = new RuntimeException(
+                "onCreate: AUTH_DURATION_SEC should be 300"
+            );
+            Timber.e(ex);
+            throw ex;
+        }
+        introActivity = this;
+        getWindowManager().getDefaultDisplay().getSize(screenParametersPoint);
+        if (Utils.isEmulatorOrDebug(this)) Utils.printPhoneSpecs();
+
+        byte[] masterPubKey = BRKeyStore.getMasterPublicKey(this);
+        boolean isFirstAddressCorrect = false;
+        if (masterPubKey != null && masterPubKey.length != 0) {
+            Timber.d("timber: masterPubkey exists");
+            isFirstAddressCorrect = SmartValidator.checkFirstAddress(
+                this,
+                masterPubKey
+            );
+        }
+        if (!isFirstAddressCorrect) {
+            Timber.d("timber: Calling wipeWalletButKeyStore");
+            BRWalletManager.getInstance().wipeWalletButKeystore(this);
+        }
+
+        PostAuth.getInstance().onCanaryCheck(this, false);
+        updateBundles();
+        if (isFinishing() || !BRWalletManager.getInstance().noWallet(this)) {
+            overridePendingTransition(0, 0);
+            return;
+        }
+
         setContentView(R.layout.activity_intro);
         Log.i("Some", getPackageName());
         newWalletButton = (Button) findViewById(R.id.button_new_wallet);
@@ -72,7 +113,6 @@ public class IntroActivity extends BRActivity implements Serializable {
 
         TextView versionText = findViewById(R.id.version_text);
         listLangRecyclerView = findViewById(R.id.language_list);
-        View parentLayout = findViewById(android.R.id.content);
         LinearLayoutManager layoutManager = new LinearLayoutManager(this);
         countryLanguageAdapter = new CountryLanguageAdapter(
             this,
@@ -86,8 +126,12 @@ public class IntroActivity extends BRActivity implements Serializable {
             currentLanguage
         );
         countryLanguageAdapter.updateCenterPosition(currentIndex);
-        new Handler()
-            .post(() -> listLangRecyclerView.scrollToPosition(currentIndex));
+        new Handler(Looper.getMainLooper())
+            .post(() -> {
+                if (listLangRecyclerView != null) {
+                    listLangRecyclerView.scrollToPosition(currentIndex);
+                }
+            });
         listLangRecyclerView.addOnScrollListener(
             new RecyclerView.OnScrollListener() {
                 @Override
@@ -114,7 +158,8 @@ public class IntroActivity extends BRActivity implements Serializable {
                                 countryLanguageAdapter.selectedDesc()
                             );
                             showDialogForItem(
-                                countryLanguageAdapter.selectedMessage()
+                                countryLanguageAdapter.selectedMessage(),
+                                countryLanguageAdapter.selectedLang()
                             );
                             listLangRecyclerView.smoothScrollToPosition(
                                 centerPosition
@@ -127,40 +172,10 @@ public class IntroActivity extends BRActivity implements Serializable {
         listLangRecyclerView.setLayoutManager(layoutManager);
 
         setListeners();
-        updateBundles();
-        if (BRKeyStore.AUTH_DURATION_SEC != 300) {
-            RuntimeException ex = new RuntimeException(
-                "onCreate: AUTH_DURATION_SEC should be 300"
-            );
-            Timber.e(ex);
-            throw ex;
-        }
-        introActivity = this;
-
-        getWindowManager().getDefaultDisplay().getSize(screenParametersPoint);
         versionText.setText(BRConstants.APP_VERSION_NAME_CODE);
-
-        if (Utils.isEmulatorOrDebug(this)) Utils.printPhoneSpecs();
-
-        byte[] masterPubKey = BRKeyStore.getMasterPublicKey(this);
-        boolean isFirstAddressCorrect = false;
-        if (masterPubKey != null && masterPubKey.length != 0) {
-            Timber.d("timber: masterPubkey exists");
-
-            isFirstAddressCorrect = SmartValidator.checkFirstAddress(
-                this,
-                masterPubKey
-            );
-        }
-        if (!isFirstAddressCorrect) {
-            Timber.d("timber: Calling wipeWalletButKeyStore");
-            BRWalletManager.getInstance().wipeWalletButKeystore(this);
-        }
-
-        PostAuth.getInstance().onCanaryCheck(this, false);
     }
 
-    private void showDialogForItem(String title) {
+    private void showDialogForItem(String title, Language targetLanguage) {
         Dialog dialog = new Dialog(IntroActivity.this);
         dialog.setContentView(R.layout.pop_up_language_intro);
         Objects.requireNonNull(
@@ -170,16 +185,20 @@ public class IntroActivity extends BRActivity implements Serializable {
         Button btnNo = dialog.findViewById(R.id.button_no);
         TextView txtTitle = dialog.findViewById(R.id.dialog_message);
         txtTitle.setText(title);
+        Context targetCtx = LocaleHelper.Companion.getInstance()
+            .getLocalizedContext(IntroActivity.this, targetLanguage);
+        btnYes.setText(targetCtx.getString(R.string.Button_yes));
+        btnNo.setText(targetCtx.getString(R.string.Button_cancel));
         btnYes.setOnClickListener(
             new View.OnClickListener() {
                 @Override
                 public void onClick(View v) {
                     if (
                         LocaleHelper.Companion.getInstance()
-                            .setLocaleIfNeeded(
-                                countryLanguageAdapter.selectedLang()
-                            )
+                            .setLocaleIfNeeded(targetLanguage)
                     ) {
+                        LocaleHelper.Companion.getInstance()
+                            .applyToResources(getApplicationContext());
                         dialog.dismiss();
                         recreate();
                     } else {
@@ -201,6 +220,7 @@ public class IntroActivity extends BRActivity implements Serializable {
     }
 
     private void updateBundles() {
+        final Context appCtx = getApplicationContext();
         BRExecutor.getInstance()
             .forBackgroundTasks()
             .execute(
@@ -209,9 +229,7 @@ public class IntroActivity extends BRActivity implements Serializable {
                     public void run() {
                         Thread.currentThread().setName("updateBundle");
                         final long startTime = System.currentTimeMillis();
-                        APIClient apiClient = APIClient.getInstance(
-                            IntroActivity.this
-                        );
+                        APIClient.getInstance(appCtx);
                         long endTime = System.currentTimeMillis();
                         Timber.d(
                             "timber: updateBundle DONE in %sms",

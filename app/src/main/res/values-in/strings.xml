@@ -4,7 +4,7 @@
     <!-- About screen blog label -->
   <string name="About.blog">Situs web</string>
   <!-- About screen footer -->
-  <string name="About.footer">Dibuat oleh Tim Litewallet dari Litecoin Foundation\n%1$s</string>
+  <string name="About.footer">Dibuat oleh Tim Aetheris Wallet dari Aetheris Team\n%1$s</string>
   <!-- Privay Policy button label -->
   <string name="About.privacy">Kebijakan pribadi</string>
   <!-- About screen Instagram label -->
@@ -21,10 +21,10 @@
   <!-- Loading Wallet Message -->
   <string name="Account.loadingMessage">Memuat Dompet</string>
   <!-- Default wallet name -->
-  <string name="AccountHeader.defaultWalletName">Saya Loaf</string>
+  <string name="AccountHeader.defaultWalletName">Saya Aetheris Wallet</string>
   <!-- Equals symbol -->
-    <string name="Donate.Dialog.title">"\tDonasi ke Yayasan Litecoin "</string>
-    <string name="Donate.Dialog.message">Kami menghargai donasi Anda ke Litecoin Foundation. Donasi bersifat final dan tidak dapat dikembalikan. Terima kasih atas dukungan Anda yang \tberkelanjutan.</string>
+    <string name="Donate.Dialog.title">"\tDonasi ke Aetheris Team "</string>
+    <string name="Donate.Dialog.message">Kami menghargai donasi Anda ke Aetheris Team. Donasi bersifat final dan tidak dapat dikembalikan. Terima kasih atas dukungan Anda yang \tberkelanjutan.</string>
     <string name="Donate.Dialog.Positive.text">Menyumbangkan</string>
   <string name="Donate.Dialog.Negative.text">Membatalkan</string>
   <!-- Manage wallet button title -->
@@ -33,9 +33,9 @@
   <!-- Error alert title -->
   <string name="Alert.error">Kesalahan</string>
   <!-- Keystore error -->
-  <string name="Alert.keystore.generic.android">Ada masalah dengan keystore OS Android Anda, harap hubungi litewallet@litecoinfoundation.net</string>
+  <string name="Alert.keystore.generic.android">Ada masalah dengan keystore OS Android Anda, harap hubungi Aetheris Wallet@AetherisTeam.net</string>
   <!-- KeyStore error, keys are invalidated -->
-  <string name="Alert.keystore.invalidated.android">Data terenkripsi Litewallet Anda baru-baru ini tidak valid karena layar kunci Android Anda dinonaktifkan.</string>
+  <string name="Alert.keystore.invalidated.android">Data terenkripsi Aetheris Wallet Anda baru-baru ini tidak valid karena layar kunci Android Anda dinonaktifkan.</string>
   <!-- Keystore error title -->
   <string name="Alert.keystore.title.android">Kesalahan Android KeyStore</string>
   <!-- No internet alert message -->
@@ -105,14 +105,14 @@
   <!-- Word label eg. Word #1, Word #2 -->
   <string name="ConfirmPaperPhrase.word">Kata #%1$s</string>
   <!-- Litecoin denomination picker label -->
-  <string name="DefaultCurrency.litecoinLabel">Unit Tampilan Litecoin</string>
+  <string name="DefaultCurrency.litecoinLabel">Unit Tampilan Aetheris</string>
   <!-- Exchange rate label -->
   <string name="DefaultCurrency.rateLabel">Kurs</string>
   <!-- Email unavailable alert title -->
     <!-- Email unavailable alert title -->
   <!-- Messaging unavailable alert title -->
-  <string name="ErrorMessages.loopingLockScreen.android">Litewallet tidak dapat diautentikasi karena bug di versi Android Anda. [Harap ketuk di sini untuk informasi lebih lanjut.]</string>
-  <string name="ErrorMessages.messagingUnavailableMessage">Litewallet tidak dapat diautentikasi karena ada bug di versi Android Anda. [Harap ketuk di sini untuk informasi lebih lanjut.]</string>
+  <string name="ErrorMessages.loopingLockScreen.android">Aetheris Wallet tidak dapat diautentikasi karena bug di versi Android Anda. [Harap ketuk di sini untuk informasi lebih lanjut.]</string>
+  <string name="ErrorMessages.messagingUnavailableMessage">Aetheris Wallet tidak dapat diautentikasi karena ada bug di versi Android Anda. [Harap ketuk di sini untuk informasi lebih lanjut.]</string>
   <!-- Messaging unavailable alert title -->
   <string name="ErrorMessages.messagingUnavailableTitle">Perangkat ini tidak dikonfigurasi untuk mengirim pesan.</string>
   <!-- Fingerprint was not recognized by the scanner, please try scanning again -->
@@ -136,7 +136,7 @@
   <!-- Sweep private key confirmation message -->
   <string name="Import.confirm">Memeriksa saldo kunci pribadi...</string>
   <!-- Duplicate key error message -->
-  <string name="Import.Error.duplicate">Kirim %1$s dari kunci pribadi ini ke dompet Anda? Jaringan Litecoin akan menerima biaya sebesar %2$s.</string>
+  <string name="Import.Error.duplicate">Kirim %1$s dari kunci pribadi ini ke dompet Anda? Jaringan Aetheris akan menerima biaya sebesar %2$s.</string>
   <!-- empty private key error message -->
   <string name="Import.Error.empty">Kunci pribadi ini kosong.</string>
   <!-- High fees error message -->
@@ -152,13 +152,13 @@
   <!-- Caption for graphics -->
   <string name="Import.leftCaption">Dompet untuk diimpor</string>
   <!-- Import wallet intro screen message -->
-  <string name="Import.message">Mengimpor dompet mentransfer semua uang dari dompet Anda yang lain ke Litewallet Anda menggunakan satu transaksi.</string>
+  <string name="Import.message">Mengimpor dompet mentransfer semua uang dari dompet Anda yang lain ke Aetheris Wallet Anda menggunakan satu transaksi.</string>
   <!-- Enter password alert view title -->
   <string name="Import.password">This private key is password protected.</string>
   <!-- password textfield placeholder -->
   <string name="Import.passwordPlaceholder">kata sandi</string>
   <!-- Caption for graphics -->
-  <string name="Import.rightCaption">Litewallet Anda</string>
+  <string name="Import.rightCaption">Aetheris Wallet Anda</string>
   <!-- Scan Private key button label -->
   <string name="Import.scan">Pindai Kunci Pribadi</string>
   <!-- Import wallet success alert title -->
@@ -178,16 +178,16 @@
   <!-- Ignore jailbreak warning button -->
   <string name="JailbreakWarnings.ignore">Mengabaikan</string>
   <!-- Jailbreak warning message -->
-  <string name="JailbreakWarnings.messageWithBalance">KEAMANAN PERANGKAT DIPERHATIKAN\n Aplikasi \'jailbreak\' apa pun dapat mengakses data rantai kunci dan mencuri Litecoin Anda! Segera bersihkan dompet ini dan pulihkan di perangkat yang aman.</string>
+  <string name="JailbreakWarnings.messageWithBalance">KEAMANAN PERANGKAT DIPERHATIKAN\n Aplikasi \'jailbreak\' apa pun dapat mengakses data rantai kunci dan mencuri Aetheris Anda! Segera bersihkan dompet ini dan pulihkan di perangkat yang aman.</string>
   <!-- Jailbreak warning message -->
-  <string name="JailbreakWarnings.messageWithoutBalance">KEAMANAN PERANGKAT DIPERHATIKAN\n Aplikasi \'jailbreak\' apa pun dapat mengakses data rantai kunci dan mencuri Litecoin Anda. Harap gunakan Litewallet hanya pada perangkat yang tidak di-jailbreak.</string>
+  <string name="JailbreakWarnings.messageWithoutBalance">KEAMANAN PERANGKAT DIPERHATIKAN\n Aplikasi \'jailbreak\' apa pun dapat mengakses data rantai kunci dan mencuri Aetheris Anda. Harap gunakan Aetheris Wallet hanya pada perangkat yang tidak di-jailbreak.</string>
   <!-- Jailbreak warning title -->
   <string name="JailbreakWarnings.title">PERINGATAN</string>
   <!-- Wipe wallet button -->
   <!-- Location services disabled error -->
   <string name="LocationPlugin.disabled">Layanan lokasi dinonaktifkan.</string>
   <!-- No permissions for location services -->
-  <string name="LocationPlugin.notAuthorized">Litewallet tidak memiliki izin untuk mengakses layanan lokasi.</string>
+  <string name="LocationPlugin.notAuthorized">Aetheris Wallet tidak memiliki izin untuk mengakses layanan lokasi.</string>
   <!-- Wallet creation date prefix -->
   <string name="ManageWallet.creationDatePrefix">Anda membuat dompet Anda di %1$s</string>
   <!-- Manage wallet description text -->
@@ -229,7 +229,7 @@
   <!-- Node status label -->
   <string name="NodeSelector.statusLabel">Status Koneksi Node</string>
   <!-- Node Selector view title -->
-  <string name="NodeSelector.title">Litecoin Node</string>
+  <string name="NodeSelector.title">Aetheris Node</string>
   <!-- Bad Payment request alert title -->
   <string name="PaymentProtocol.Errors.badPaymentRequest">Permintaan Pembayaran Buruk</string>
   <!-- Error opening payment protocol file message -->
@@ -241,9 +241,9 @@
   <!-- Payment too small alert title -->
   <string name="PaymentProtocol.Errors.smallOutputError">Tidak dapat melakukan pembayaran</string>
   <!-- Amount too small error message -->
-  <string name="PaymentProtocol.Errors.smallPayment">Pembayaran Litecoin tidak boleh kurang dari %1$s.</string>
+  <string name="PaymentProtocol.Errors.smallPayment">Pembayaran Aetheris tidak boleh kurang dari %1$s.</string>
   <!-- Output too small error message. -->
-  <string name="PaymentProtocol.Errors.smallTransaction">Output transaksi Litecoin tidak boleh kurang dari %1$s.</string>
+  <string name="PaymentProtocol.Errors.smallTransaction">Output transaksi Aetheris tidak boleh kurang dari %1$s.</string>
   <!-- Unsupported signature type payment protocol error message -->
   <string name="PaymentProtocol.Errors.unsupportedSignatureType">jenis tanda tangan tidak didukung</string>
   <!-- Untrusted certificate payment protocol error message -->
@@ -265,7 +265,7 @@
   <!-- Transaction rejected prompt title -->
   <string name="Prompts.RecommendRescan.title">Transaksi Ditolak</string>
   <!-- Share data prompt body -->
-  <string name="Prompts.ShareData.body">Bantu tingkatkan Litewallet dengan membagikan data anonim Anda kepada kami</string>
+  <string name="Prompts.ShareData.body">Bantu tingkatkan Aetheris Wallet dengan membagikan data anonim Anda kepada kami</string>
   <!-- Share data prompt title -->
   <string name="Prompts.ShareData.title">Bagikan Data Anonim</string>
   <!-- Enable touch ID prompt body -->
@@ -279,11 +279,11 @@
   <!-- Button on fingerprint prompt so the user can enter their PIN instead -->
   <string name="Prompts.TouchId.usePin.android">PIN</string>
   <!-- Upgrade PIN prompt body. -->
-  <string name="Prompts.UpgradePin.body">Litewallet has upgraded to using a pin 6 angka. Tap here to upgrade. Litewallet telah ditingkatkan untuk menggunakan pin 6 angka. Ketuk di sini untuk meningkatkan.</string>
+  <string name="Prompts.UpgradePin.body">Aetheris Wallet has upgraded to using a pin 6 angka. Tap here to upgrade. Aetheris Wallet telah ditingkatkan untuk menggunakan pin 6 angka. Ketuk di sini untuk meningkatkan.</string>
   <!-- Upgrade PIN prompt title. -->
   <string name="Prompts.UpgradePin.title">Tingkatkan PIN</string>
   <!-- Notifications will be added later but users can set their preferences now, which is why we specify "in the future". -->
-  <string name="PushNotifications.body">Hidupkan notifikasi untuk menerima pesan khusus dari Litewallet di masa mendatang.</string>
+  <string name="PushNotifications.body">Hidupkan notifikasi untuk menerima pesan khusus dari Aetheris Wallet di masa mendatang.</string>
   <!-- Push notifications toggle switch label -->
   <string name="PushNotifications.label">Pemberitahuan Push</string>
   <!-- Push notifications are off label -->
@@ -313,7 +313,7 @@
   <!-- Enter paper key instruction -->
   <string name="RecoverWallet.instruction">Masukkan Kunci Kertas</string>
   <!-- Recover wallet intro -->
-  <string name="RecoverWallet.intro">Pulihkan Litewallet Anda dengan kunci kertas Anda.</string>
+  <string name="RecoverWallet.intro">Pulihkan Aetheris Wallet Anda dengan kunci kertas Anda.</string>
   <!-- Invalid paper key message -->
   <string name="RecoverWallet.invalid">Kunci kertas yang Anda masukkan tidak valid. Harap periksa kembali setiap kata dan coba lagi.</string>
   <!-- Previous button accessibility label -->
@@ -341,7 +341,7 @@
   <!-- extimated time -->
   <string name="ReScan.body1">20-45 menit</string>
   <!-- Syncing explanation -->
-  <string name="ReScan.body2">Jika transaksi ditampilkan sebagai selesai di jaringan Litecoin tetapi tidak di Litewallet Anda.</string>
+  <string name="ReScan.body2">Jika transaksi ditampilkan sebagai selesai di jaringan Aetheris tetapi tidak di Aetheris Wallet Anda.</string>
   <!-- Syncing explanation -->
   <string name="ReScan.body3">Anda berulang kali mendapatkan kesalahan yang mengatakan transaksi Anda ditolak.</string>
   <!-- Start Sync button label -->
@@ -367,17 +367,17 @@
   <!-- Security Center Info -->
   <string name="SecurityCenter.info">Aktifkan semua fitur keamanan untuk perlindungan maksimal.</string>
   <!-- Paper Key button description -->
-  <string name="SecurityCenter.paperKeyDescription">Satu-satunya cara untuk mengakses Litecoin Anda jika Anda kehilangan atau meningkatkan ponsel Anda.</string>
+  <string name="SecurityCenter.paperKeyDescription">Satu-satunya cara untuk mengakses Aetheris Anda jika Anda kehilangan atau meningkatkan ponsel Anda.</string>
   <!-- Paper Key button title -->
   <string name="SecurityCenter.paperKeyTitle">Kunci Kertas</string>
   <!-- PIN button description -->
-  <string name="SecurityCenter.pinDescription">Melindungi Litewallet Anda dari pengguna yang tidak sah.</string>
+  <string name="SecurityCenter.pinDescription">Melindungi Aetheris Wallet Anda dari pengguna yang tidak sah.</string>
   <!-- PIN button title -->
   <string name="SecurityCenter.pinTitle">pin 6 angka</string>
   <!-- Security Center Title -->
   <string name="SecurityCenter.title">Pusat Keamanan</string>
   <!-- Touch ID button description -->
-  <string name="SecurityCenter.touchIdDescription">Buka kunci Litewallet Anda dengan mudah dan kirim uang hingga batas yang ditentukan.</string>
+  <string name="SecurityCenter.touchIdDescription">Buka kunci Aetheris Wallet Anda dengan mudah dan kirim uang hingga batas yang ditentukan.</string>
   <!-- Touch ID button title -->
   <string name="SecurityCenter.touchIdTitle">Touch ID</string>
   <!-- Security center fingerprint authentication button -->
@@ -387,13 +387,13 @@
   <!-- Balance: $4.00 -->
   <string name="Send.balance">Keseimbangan: %1$s</string>
   <!-- Instructions how to allow the camera access for the app -->
-  <string name="Send.cameraUnavailabeMessage.android">Izinkan akses kamera di \"Pengaturan\" > \"Aplikasi\" > \"Litewallet\" > \"Izin\"</string>
+  <string name="Send.cameraUnavailabeMessage.android">Izinkan akses kamera di \"Pengaturan\" > \"Aplikasi\" > \"Aetheris Wallet\" > \"Izin\"</string>
   <!-- Permission required to access camera -->
-  <string name="Send.cameraUnavailabeTitle.android">Litewallet tidak diizinkan untuk mengakses kamera</string>
+  <string name="Send.cameraUnavailabeTitle.android">Aetheris Wallet tidak diizinkan untuk mengakses kamera</string>
   <!-- Camera not allowed message -->
   <string name="Send.cameraunavailableMessage">Buka Pengaturan untuk mengizinkan akses kamera.</string>
   <!-- Camera not allowed alert title -->
-  <string name="Send.cameraUnavailableTitle">Litewallet tidak diizinkan untuk mengakses kamera</string>
+  <string name="Send.cameraUnavailableTitle">Aetheris Wallet tidak diizinkan untuk mengakses kamera</string>
   <!-- Warning when sending to self. -->
   <string name="Send.containsAddress">Tujuannya adalah alamat Anda sendiri. Anda tidak dapat mengirim ke diri Anda sendiri.</string>
   <!-- Could not create transaction alert title -->
@@ -407,9 +407,9 @@
   <!-- Payee identity not certified alert title. -->
   <string name="Send.identityNotCertified">Identitas penerima pembayaran tidak bersertifikat.</string>
   <!-- Invalid address alert message -->
-  <string name="Send.invalidAddressMessage">Alamat tujuan bukan alamat Litecoin yang valid.</string>
+  <string name="Send.invalidAddressMessage">Alamat tujuan bukan alamat Aetheris yang valid.</string>
   <!-- Invalid address on pasteboard message -->
-  <string name="Send.invalidAddressOnPasteboard">Papan tulis tidak berisi alamat Litecoin yang valid.</string>
+  <string name="Send.invalidAddressOnPasteboard">Papan tulis tidak berisi alamat Aetheris yang valid.</string>
   <!-- Invalid address alert title -->
   <string name="Send.invalidAddressTitle">Alamat tidak valid</string>
   <!-- Is rescanning error message -->
@@ -433,7 +433,7 @@
   <!-- Send screen title (as in "this is the screen for sending money") -->
   <string name="Send.title">Kirim</string>
   <!-- Send money to label -->
-  <string name="Send.toLabel">Masukkan alamat Litecoin</string>
+  <string name="Send.toLabel">Masukkan alamat Aetheris</string>
 
   <!-- Enter to match domain name to LTC Address -->
   <string name="Send.UnstoppableDomains.placeholder">Masukkan domain .crypto, .wallet, .zil, .nft, .blockchain,\n.bitcoin, .coin, .888, .dao, atau .x.</string>
@@ -445,7 +445,7 @@
   <string name="Send.UnstoppableDomains.domainResolved">Alamat Anda telah diselesaikan!</string>
 
   <!-- Adress already used alert message - first part -->
-  <string name="Send.UsedAddress.firstLine">Alamat Litecoin hanya ditujukan untuk penggunaan tunggal.</string>
+  <string name="Send.UsedAddress.firstLine">Alamat Aetheris hanya ditujukan untuk penggunaan tunggal.</string>
   <!-- Adress already used alert message - second part -->
   <string name="Send.UsedAddress.secondLIne">Penggunaan ulang mengurangi privasi Anda dan penerima dan dapat mengakibatkan kerugian jika penerima tidak mengontrol alamat secara langsung.</string>
   <!-- Adress already used alert title -->
@@ -459,7 +459,7 @@
   <!-- Join Early access label -->
   <string name="Settings.earlyAccess">Bergabunglah dengan Akses Awal</string>
   <!-- Are you enjoying litewallet alert message body -->
-  <string name="Settings.enjoying">Apakah Anda menikmati Litewallet?</string>
+  <string name="Settings.enjoying">Apakah Anda menikmati Aetheris Wallet?</string>
   <!-- Import wallet label -->
   <string name="Settings.importTitle">Impor Dompet</string>
   <!-- Manage settings section header -->
@@ -483,7 +483,7 @@
   <!-- Start or recover another wallet menu label. -->
   <string name="Settings.wipe">Mulai / Pulihkan Dompet Lain</string>
   <!-- Share data view body -->
-  <string name="ShareData.body">Bantu tingkatkan Litewallet dengan membagikan data anonim Anda kepada kami. Ini tidak termasuk informasi keuangan apa pun. Kami menghormati privasi finansial Anda.</string>
+  <string name="ShareData.body">Bantu tingkatkan Aetheris Wallet dengan membagikan data anonim Anda kepada kami. Ini tidak termasuk informasi keuangan apa pun. Kami menghormati privasi finansial Anda.</string>
   <!-- Share data header -->
   <string name="ShareData.header">Bagikan Data?</string>
   <!-- Share data switch label. -->
@@ -491,13 +491,13 @@
   <!-- button label -->
   <string name="StartPaperPhrase.againButtonTitle">Tuliskan Kunci Kertas Lagi</string>
   <!-- Paper key explanation text. -->
-  <string name="StartPaperPhrase.body">Kunci kertas Anda adalah satu-satunya cara untuk memulihkan Litewallet jika ponsel Anda hilang, dicuri, rusak, atau ditingkatkan.\n\nKami akan menampilkan daftar kata untuk ditulis di selembar kertas dan tetap aman.</string>
+  <string name="StartPaperPhrase.body">Kunci kertas Anda adalah satu-satunya cara untuk memulihkan Aetheris Wallet jika ponsel Anda hilang, dicuri, rusak, atau ditingkatkan.\n\nKami akan menampilkan daftar kata untuk ditulis di selembar kertas dan tetap aman.</string>
   <!-- button label -->
   <string name="StartPaperPhrase.buttonTitle">Tuliskan Kunci Kertas</string>
   <!-- Argument is date -->
   <string name="StartPaperPhrase.date">Anda terakhir kali menuliskan kunci kertas Anda pada %1$s</string>
   <!-- Start view message -->
-  <string name="StartViewController.message">Cara paling aman dan teraman untuk menggunakan Litecoin.</string>
+  <string name="StartViewController.message">Cara paling aman dan teraman untuk menggunakan Aetheris.</string>
   <!-- Syncing view connectiong state header text -->
   <string name="SyncingView.connecting">Menghubungkan</string>
   <!-- Syncing view header text -->
@@ -523,13 +523,13 @@
   <!-- Fingerprint Is Not Setup -->
   <string name="TouchIdSettings.disabledWarning.title.android">Otentikasi Sidik Jari Tidak Diaktifkan</string>
   <!-- Touch Id screen label -->
-  <string name="TouchIdSettings.label">Gunakan sidik jari Anda untuk membuka kunci Litewallet dan mengirim uang hingga batas yang ditentukan.</string>
+  <string name="TouchIdSettings.label">Gunakan sidik jari Anda untuk membuka kunci Aetheris Wallet dan mengirim uang hingga batas yang ditentukan.</string>
   <!-- Link Text (see TouchIdSettings.customizeText) -->
   <string name="TouchIdSettings.linkText">Sentuh Layar Batas Pengeluaran ID</string>
   <!-- Spending Limit: b100,000 ($100) -->
   <string name="TouchIdSettings.spendingLimit">Batas pengeluaran: %1$s (%2$s)</string>
   <!-- Touch id switch label. -->
-  <string name="TouchIdSettings.switchLabel">Aktifkan Touch ID untuk Litewallet</string>
+  <string name="TouchIdSettings.switchLabel">Aktifkan Touch ID untuk Aetheris Wallet</string>
   <!-- Enable fingerprint for this wallet called Litewallet -->
   <string name="TouchIdSettings.switchLabel.android">Aktifkan Otentikasi Sidik Jari</string>
   <!-- Touch ID settings view title -->
@@ -607,7 +607,7 @@
   <!-- "Sent [$5] to [address]" => This is the "to [address]" part. -->
   <string name="TransactionDetails.to">untuk %1$s</string>
   <!-- Transaction ID header -->
-  <string name="TransactionDetails.txHashHeader">ID Transaksi Litecoin</string>
+  <string name="TransactionDetails.txHashHeader">ID Transaksi Aetheris</string>
   <!-- (this transaction was) Received at this address: -->
   <string name="TransactionDirection.address">Diterima di Alamat ini</string>
   <!-- (this transaction was) Sent to this address: -->
@@ -625,7 +625,7 @@
   <!-- Instruction to touch the sensor for fingerprint authentication -->
   <string name="UnlockScreen.touchIdInstructions.android">Sensor Sentuh</string>
   <!-- TouchID prompt text -->
-  <string name="UnlockScreen.touchIdPrompt">Buka kunci Litewallet Anda.</string>
+  <string name="UnlockScreen.touchIdPrompt">Buka kunci Aetheris Wallet Anda.</string>
   <!-- Device authentication body -->
   <string name="UnlockScreen.touchIdPrompt.android">Harap buka kunci perangkat Android Anda untuk melanjutkan.</string>
   <!-- Unlock with TouchID accessibility label -->
@@ -638,9 +638,9 @@
   <!-- Wallet unlocked message -->
   <string name="UnlockScreen.unlocked">Dompet Tidak Terkunci</string>
   <!-- Update PIN caption text -->
-  <string name="UpdatePin.caption">Ingat PIN ini. Jika Anda lupa, Anda tidak akan bisa mengakses Litecoin Anda.</string>
+  <string name="UpdatePin.caption">Ingat PIN ini. Jika Anda lupa, Anda tidak akan bisa mengakses Aetheris Anda.</string>
   <!-- PIN creation info. -->
-  <string name="UpdatePin.createInstruction">PIN Anda akan digunakan untuk membuka kunci Litewallet Anda dan mengirim uang.</string>
+  <string name="UpdatePin.createInstruction">PIN Anda akan digunakan untuk membuka kunci Aetheris Wallet Anda dan mengirim uang.</string>
   <!-- Update PIN title -->
   <string name="UpdatePin.createTitle">Setel PIN</string>
   <!-- Update PIN title -->
@@ -674,7 +674,7 @@
   <!-- Authorize transaction with touch id message -->
   <string name="VerifyPin.touchIdMessage">Otorisasi transaksi ini</string>
   <!-- 'No wallet' warning for watch app -->
-  <string name="Watch.noWalletWarning">Buka aplikasi iPhone Litewallet untuk mengatur dompet Anda.</string>
+  <string name="Watch.noWalletWarning">Buka aplikasi iPhone Aetheris Wallet untuk mengatur dompet Anda.</string>
   <!-- Dismiss button label -->
   <string name="Webview.dismiss">Memberhentikan</string>
   <!-- Webview loading error message -->
@@ -682,9 +682,9 @@
   <!-- Updating webview message -->
   <string name="Webview.updating">Memperbarui...</string>
   <!-- Welcome screen text. (?) will be replaced with the help icon users should look for. -->
-  <string name="Welcome.body">Litewallet baru saja diperbarui! \nJika Anda butuh bantuan, cari (?) di kanan atas kebanyakan layar.</string>
+  <string name="Welcome.body">Aetheris Wallet baru saja diperbarui! \nJika Anda butuh bantuan, cari (?) di kanan atas kebanyakan layar.</string>
   <!-- Top title of welcome screen -->
-  <string name="Welcome.title">Selamat datang di Litewallet!</string>
+  <string name="Welcome.title">Selamat datang di Aetheris Wallet!</string>
   <!-- Wipe wallet alert message -->
   <string name="WipeWallet.alertMessage">Apakah Anda yakin ingin menghapus dompet ini?</string>
   <!-- Wipe wallet alert title -->
@@ -696,7 +696,7 @@
   <!-- Enter phrase to wipe wallet instruction. -->
   <string name="WipeWallet.instruction">Untuk memulai dompet baru atau mengembalikan dompet yang ada, Anda harus terlebih dahulu menghapus dompet yang saat ini terpasang. Untuk melanjutkan, masukkan Kunci Kertas dompet saat ini.</string>
   <!-- Start wipe wallet view message -->
-  <string name="WipeWallet.startMessage">Memulai atau memulihkan dompet lain memungkinkan Anda mengakses dan mengelola Litewallet yang berbeda di perangkat ini.</string>
+  <string name="WipeWallet.startMessage">Memulai atau memulihkan dompet lain memungkinkan Anda mengakses dan mengelola Aetheris Wallet yang berbeda di perangkat ini.</string>
   <!-- Start wipe wallet view warning -->
   <string name="WipeWallet.startWarning">Dompet Anda saat ini akan dihapus dari perangkat ini. Jika Anda ingin memulihkannya di masa mendatang, Anda harus memasukkan Kunci Kertas Anda.</string>
   <!-- Wipe wallet navigation item title. -->
@@ -713,7 +713,7 @@
   <string name="WritePaperPhrase.previous">Sebelumnya</string>
   <!-- 1 of 3 -->
   <string name="WritePaperPhrase.step">%1$d dari %2$d</string>
-  <string name="Donate.title">Donasikan ke Litecoin Foundation (%1$s)</string>
+  <string name="Donate.title">Donasikan ke Aetheris Team (%1$s)</string>
   <string name="Donate.title.confirmation">Konfirmasi Donasi</string>
   <string name="Confirmation.processingAndDonationTime">Waktu pemrosesan: Proses transaksi ini akan memakan waktu %1$s menit.</string>
   <string name="Confirmation.donateLabel">Jumlah Donasi:</string>
@@ -722,17 +722,17 @@
   <string name="FeeSelector.luxury">Kemewahan</string>
   <string name="FeeSelector.luxuryMessage">Opsi ini secara virtual menjamin penerimaan transaksi Anda meskipun Anda membayar premi.</string>
 
-    <string name="BuyCenter.moonpay.FinancialDetails">"• Beli LTC dengan banyak pasangan fiat\n• Bayar dengan beberapa metode\n• Penyedia pembayaran global"</string>
+    <string name="BuyCenter.moonpay.FinancialDetails">"• Beli AETH dengan banyak pasangan fiat\n• Bayar dengan beberapa metode\n• Penyedia pembayaran global"</string>
 
   <string name="FeeSelector.luxuryTime">2.5 - 5+ menit</string>
   <string name="BottomNavItem.History.title">Sejarah</string>
   <string name="ManageWallet.balance">Saldo Kartu</string>
-  <string name="Login.currentLtcPrice">Nilai LTC saat ini di %1$s</string>
+  <string name="Login.currentAETHPrice">Nilai AETH saat ini di %1$s</string>
   <string name="Settings.languages">Bahasa</string>
   <string name="Settings.ChangeLanguage.alertMessage">Apakah Anda yakin ingin mengubah bahasanya ke bahasa Indonesia?</string>
   <string name="BuyCenter.bitrefill.Title">Bitrefill</string>
   <string name="BuyCenter.bitrefill.FinancialDetails">Beli kartu hadiah\n• Isi ulang ponsel prabayar\n• Steam, Amazon, Hotels.com\n• Berfungsi di 170 negara</string>
-  <string name="Donate.toThe.LWTeam">Donasi ke: Infrastruktur Litewallet</string>
+  <string name="Donate.toThe.LWTeam">Donasi ke: Infrastruktur Aetheris Wallet</string>
   <string name="show_seed_label">Menunjukkan</string>
   <string name="settings_show_seed">Tunjukkan frase seed saya</string>
   <string name="sync_preferences">Preferensi Sinkronisasi: %1$s positif palsu</string>
@@ -744,7 +744,7 @@
   <!-- Announce Updates View -->
   <string name="Announce.title">Jangan Ketinggalan!</string>
   <string name="Announce.close">Tutup</string>
-  <string name="Announce.description">Daftar untuk mendapatkan informasi terbaru dan kontes dari tim Litewallet! Terima pemberitahuan untuk mendapatkan berita langsung, harga, dan informasi pasar!</string>
+  <string name="Announce.description">Daftar untuk mendapatkan informasi terbaru dan kontes dari tim Aetheris Wallet! Terima pemberitahuan untuk mendapatkan berita langsung, harga, dan informasi pasar!</string>
   <string name="Announce.no_thanks">Tidak, terimakasih!</string>
     <string name="Fees.Service">Melayani</string>
     <string name="Network.feeLabel">Jaringan</string>

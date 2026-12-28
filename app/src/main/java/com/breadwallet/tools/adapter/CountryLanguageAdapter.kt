@@ -57,13 +57,20 @@ class CountryLanguageAdapter(context: Context,val languages: Array<IntroLanguage
 
         // Make text bold if it's in the center
         if (position == mSelectedItem) {
-            if(barlowFont == null) {
+            if (barlowFont == null) {
                 Log.e("FONT", "FAILED TO LOAD")
             }
-            mediaPlayer?.reset()
-            mediaPlayer?.setDataSource(mContext!!, Uri.parse("android.resource://" + mContext?.packageName + "/" + selectedAudio()))
-            mediaPlayer?.prepare()
-            mediaPlayer?.start()
+            try {
+                val ctx = mContext
+                if (ctx != null && mediaPlayer != null) {
+                    mediaPlayer?.reset()
+                    mediaPlayer?.setDataSource(ctx, Uri.parse("android.resource://" + ctx.packageName + "/" + selectedAudio()))
+                    mediaPlayer?.prepare()
+                    mediaPlayer?.start()
+                }
+            } catch (e: Exception) {
+                Log.w("CountryLangAdapter", "Audio preview skipped", e)
+            }
             holder.txtLang.setTypeface(barlowFont, Typeface.BOLD)
         } else {
             holder.txtLang.setTypeface(barlowFont, Typeface.NORMAL)
@@ -97,6 +104,11 @@ class CountryLanguageAdapter(context: Context,val languages: Array<IntroLanguage
 
     override fun onDetachedFromRecyclerView(recyclerView: RecyclerView) {
         super.onDetachedFromRecyclerView(recyclerView)
-        mediaPlayer?.release()
+        try {
+            mediaPlayer?.release()
+        } catch (_: Exception) {
+        } finally {
+            mediaPlayer = null
+        }
     }
 }

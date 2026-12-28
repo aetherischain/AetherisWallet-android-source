@@ -30,14 +30,19 @@ public class InternetManager extends BroadcastReceiver {
         return instance;
     }
 
-    public static void addConnectionListener(ConnectionReceiverListener listener) {
-        if (!connectionReceiverListeners.contains(listener))
+    public static synchronized void addConnectionListener(ConnectionReceiverListener listener) {
+        if (listener != null && !connectionReceiverListeners.contains(listener))
             connectionReceiverListeners.add(listener);
     }
+
+    public static synchronized void removeConnectionListener(ConnectionReceiverListener listener) {
+        connectionReceiverListeners.remove(listener);
+    }
+
     @Override
     public void onReceive(final Context context, final Intent intent) {
         boolean connected = false;
-        if (intent.getAction().equals(ConnectivityManager.CONNECTIVITY_ACTION)) {
+        if (intent != null && ConnectivityManager.CONNECTIVITY_ACTION.equals(intent.getAction())) {
             NetworkInfo networkInfo = intent.getParcelableExtra(ConnectivityManager.EXTRA_NETWORK_INFO);
             if (networkInfo != null && networkInfo.getDetailedState() == NetworkInfo.DetailedState.CONNECTED) {
                 connected = true;
@@ -47,8 +52,12 @@ public class InternetManager extends BroadcastReceiver {
                 connected = false;
             }
 
-            for (ConnectionReceiverListener listener : connectionReceiverListeners) {
-                listener.onConnectionChanged(connected);
+            List<ConnectionReceiverListener> snapshot;
+            synchronized (InternetManager.class) {
+                snapshot = new ArrayList<>(connectionReceiverListeners);
+            }
+            for (ConnectionReceiverListener listener : snapshot) {
+                if (listener != null) listener.onConnectionChanged(connected);
             }
             Timber.d("timber: onReceive: %s", connected);
         }
