@@ -37,8 +37,17 @@ jobs:
           yes | "$SDKMGR" --licenses >/dev/null 2>&1 || true
           "$SDKMGR" "ndk;25.1.8937393" "cmake;3.22.1" "platforms;android-34" "build-tools;34.0.0"
 
+      - name: Configure Gradle properties for CI build
+        run: |
+          cat > gradle.properties << 'EOF'
+          android.useAndroidX=true
+          android.enableJetifier=true
+          kotlin.code.style=official
+          org.gradle.jvmargs=-Xmx2048m -Dfile.encoding=UTF-8
+          EOF
+
       - name: Initialize CodeQL
-        uses: github/codeql-action/init@v3
+        uses: github/codeql-action/init@v4
         with:
           languages: java-kotlin, cpp
           build-mode: manual
@@ -49,6 +58,6 @@ jobs:
           ./gradlew :app:assembleAetheriswalletDebug --no-daemon
 
       - name: Perform CodeQL Analysis
-        uses: github/codeql-action/analyze@v3
+        uses: github/codeql-action/analyze@v4
         with:
           category: "/language:java-kotlin-cpp"
