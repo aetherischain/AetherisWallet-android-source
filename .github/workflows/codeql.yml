@@ -30,11 +30,12 @@ jobs:
           distribution: 'temurin'
           java-version: '17'
 
-      - name: Set up Android SDK & NDK
-        uses: android-actions/setup-android@v3
-
-      - name: Install Android SDK, NDK & CMake
-        run: sdkmanager "ndk;25.1.8937393" "cmake;3.22.1" "platforms;android-34" "build-tools;34.0.0"
+      - name: Install Android NDK & CMake
+        run: |
+          SDK_ROOT="${ANDROID_HOME:-/usr/local/lib/android/sdk}"
+          SDKMGR="$(ls -d "${SDK_ROOT}"/cmdline-tools/*/bin/sdkmanager | tail -n 1)"
+          yes | "$SDKMGR" --licenses >/dev/null 2>&1 || true
+          "$SDKMGR" "ndk;25.1.8937393" "cmake;3.22.1" "platforms;android-34" "build-tools;34.0.0"
 
       - name: Initialize CodeQL
         uses: github/codeql-action/init@v3
